@@ -1,1 +1,1 @@
-{"name":"report-quebra-upload","private":true,"type":"module","scripts":{"test":"node tests/processor.test.mjs"}}
+{"type":"module","scripts":{"test":"node tests/processor.test.mjs && node tests/painel/metrics.test.mjs && node tests/painel/segments.test.mjs && node tests/painel/responsibility.test.mjs && node tests/painel/columns.test.mjs"}}

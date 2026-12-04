@@ -1,40 +1,50 @@
 # Report Quebra de Agenda
 
-Dashboard operacional hospedado no GitHub Pages para importação de bases Excel, validação das ordens de serviço e publicação do arquivo `data/base.json`.
+Dashboard modular para leitura da base operacional publicada pelo fluxo de atualização do `index.html`.
 
-## Principais recursos
+## Visões exclusivas
 
-- Painel geral e visão técnica carregados no mesmo shell.
-- Upload por seleção ou arrastar e soltar arquivos `.xlsx` e `.xls`.
-- Filtro dos tipos de OS `1`, `51`, `516`, `43`, `44` e `24`.
-- Expurgo das OS 24 não elegíveis.
-- Leitura de `agenda.json.gz`, `cidades.json.gz` e `prd.json.gz`.
-- Autenticação GitHub e publicação por Cloudflare Worker.
+- **ND:** tipos 1, 51 e 516, exceto registros cuja Segmentação contenha PME.
+- **PME:** tipos 1, 51 e 516 com `Segmentação` correspondente a `/PME/i`.
+- **BL:** tipos 43 e 44.
+- **Migração:** tipo 24 após a regra especial do processador.
 
-## Estrutura principal
+## Painel
+
+O `painel.html` apresenta quatro matrizes com a mesma hierarquia de colunas: **Total → UF → Sigla**.
+
+1. Resumo operacional.
+2. Quebra por canal.
+3. Responsabilidade da quebra.
+4. Quebras em ordem decrescente de volume.
+
+A fórmula de quebra é:
 
 ```text
-index.html
-painel.html
-tecnico.html
-css/style.css
-js/upload.js
-js/processor.js
-data/base.json
-data/agenda.json.gz
-data/cidades.json.gz
-data/prd.json.gz
+(LIBERADA + DESATRELADA) / ROTA
 ```
 
-## Histórico de versões
+As cores condicionais são: verde abaixo de 20%, amarelo de 20% a menos de 25%, vermelho a partir de 25% e cinza sem rota.
 
-Consulte o [CHANGELOG.md](CHANGELOG.md) para ver todas as versões, correções e melhorias acumuladas do projeto.
+## Estrutura
 
-## Atualização
+```text
+painel.html
+css/painel/
+js/painel/
+worker/painel/
+tests/painel/
+data/
+```
 
-1. Acesse o dashboard.
-2. Clique em **Atualizar base**.
-3. Arraste os arquivos Excel para a área de seleção ou clique em **Selecionar**.
-4. Clique em **Processar e conferir**.
-5. Revise os expurgos e os registros finais.
-6. Publique a nova base após a autenticação no GitHub.
+## Publicação
+
+Extraia o ZIP na raiz do repositório, mantendo todas as pastas. O `index.html` continua responsável pela importação, processamento e publicação da base.
+
+## Testes
+
+```bash
+npm test
+```
+
+Consulte o [CHANGELOG.md](CHANGELOG.md) para o histórico de versões.

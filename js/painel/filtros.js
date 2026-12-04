@@ -1,0 +1,1 @@
+import{state,SEGMENTS}from'./config.js';export function filterRows(rows){return rows.filter(r=>r.group===state.group&&SEGMENTS[state.segment](r)&&(!state.uf||r.uf===state.uf)&&(!state.city||r.sigla===state.city))}

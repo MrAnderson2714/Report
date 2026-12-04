@@ -1,5 +1,15 @@
 ## Histórico de versões
 
+### 1.5.0-painel-matricial - 2026-12-04
+- Painel reconstruído em quatro matrizes alinhadas por Total, UF e Sigla.
+- Seleção exclusiva ND, PME, BL e Migração.
+- PME filtra tipos 1, 51 e 516 com Segmentação contendo PME.
+- Fórmula de quebra corrigida para (Liberada + Desatrelada) / Rota.
+- Cores condicionais: verde abaixo de 20%, amarelo de 20% a 24,99% e vermelho a partir de 25%.
+- Inclusão das tabelas de responsabilidade e ranking de códigos de quebra.
+- Remoção da tabela de detalhamento.
+- Arquitetura modular em css/painel, js/painel, worker/painel e tests/painel.
+
 ### 1.3.1-drag-drop - 2026-12-04
 - Área de upload convertida em dropzone funcional.
 - Suporte a dragenter, dragover, dragleave e drop.
