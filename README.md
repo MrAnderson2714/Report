@@ -1,41 +1,40 @@
-# Report Quebra de Agenda | Pacote de Upload
+# Report Quebra de Agenda
 
-## Objetivo
-Importar um ou varios `Atividades*.xlsx`, detectar colunas pelo **nome do cabecalho** (nao por posicao), excluir SUSPENSO, despivotar OS 1..10 e produzir `data/base.json` no esquema operacional existente.
+Dashboard operacional hospedado no GitHub Pages para importação de bases Excel, validação das ordens de serviço e publicação do arquivo `data/base.json`.
 
-## Arquivos
-- `index.html`: upload, previa, login e botao de publicacao (aguarda Worker).
-- `js/processor.js`: regras de importacao, unpivot, deduplicacao e metricas basicas.
-- `js/upload.js`: leitura Excel via SheetJS, consolidacao e integracao com Worker.
-- `data/base.json`: copia da base fornecida para leitura inicial, NAO foi regenerada.
-- `data/*.json[.gz]`: referencias auxiliares fornecidas.
-- `painel.html`, `tecnico.html`: visualizacoes preliminares, **nao** reproduzem ainda o STATUS_RNE.xlsm.
-- `worker/CONTRATO_API.md`: endpoints e controles para configuracao OAuth/Worker.
+## Principais recursos
 
-## Execucao
-Publique a estrutura no GitHub Pages ou sirva por HTTP local (`python -m http.server 8000` dentro da pasta). Modulos JS e fetch de JSON podem nao funcionar ao abrir diretamente via `file://`.
-A biblioteca XLSX usa CDN SheetJS; o upload exige conexao com essa CDN. Para uso offline, hospede `xlsx.full.min.js` localmente e altere o script do index.
+- Painel geral e visão técnica carregados no mesmo shell.
+- Upload por seleção ou arrastar e soltar arquivos `.xlsx` e `.xls`.
+- Filtro dos tipos de OS `1`, `51`, `516`, `43`, `44` e `24`.
+- Expurgo das OS 24 não elegíveis.
+- Leitura de `agenda.json.gz`, `cidades.json.gz` e `prd.json.gz`.
+- Autenticação GitHub e publicação por Cloudflare Worker.
 
-## Mapeamento
-- Identifica linha de cabecalho entre as primeiras 30 linhas de cada aba.
-- Aceita variacao de acentos, pontuacao, caixa e aliases conhecidos.
-- Ignora colunas extras e ordem das colunas.
-- Extrai somente campos comuns do esquema de saida e OS de 1 a 10.
-- Descarta atividades SUSPENSO; descarta conjuntos OS vazios e conjuntos sem numero/tipo OS.
-- Preserva os registros validos; deduplicacao por Contrato + OS somente no calculo de quebra, com prioridade para NAO IMEDIATA.
-- IMEDIATA exclusiva nao entra em OS/QUEBRA, mas permanece no JSON para KPIs por contrato.
-- Se varios arquivos forem enviados, substitui a base completa (nao acrescenta a base anterior).
-- Data maxima vem da coluna Data; `lastModified` do arquivo e apenas metadado disponivel no navegador, nao a data de criacao garantida do sistema de arquivos.
+## Estrutura principal
 
-## Regras ainda a homologar
-- Interpretacao exata de `id_status` e classificacao da quebra devem ser comparadas ao CALC do STATUS_RNE antes de publicar indicadores definitivos.
-- O arquivo `processo.json` descreve joins comerciais; o pacote de upload prepara o esquema base, nao incorpora os joins na conversao.
-- Migracao ID 24 requer relacionamento com agenda e prd no painel; `migrationAllowed` disponibiliza a condicao preliminar.
-- Arquivos Excel com cabecalhos completamente diferentes dos aliases configurados geram erro claro, em vez de assumir mapeamento errado.
+```text
+index.html
+painel.html
+tecnico.html
+css/style.css
+js/upload.js
+js/processor.js
+data/base.json
+data/agenda.json.gz
+data/cidades.json.gz
+data/prd.json.gz
+```
 
-## Proxima configuracao
-1. Criar Cloudflare Worker com OAuth GitHub.
-2. Configurar secrets e verificar permissao de colaborador no repositorio.
-3. Implementar endpoints do contrato em `worker/CONTRATO_API.md`.
-4. Copiar `config.example.json` para `config.json` e inserir URL real do Worker.
-5. Verificar protecao CSRF, limites de upload e revisao de dados pessoais antes de habilitar a publicacao.
+## Histórico de versões
+
+Consulte o [CHANGELOG.md](CHANGELOG.md) para ver todas as versões, correções e melhorias acumuladas do projeto.
+
+## Atualização
+
+1. Acesse o dashboard.
+2. Clique em **Atualizar base**.
+3. Arraste os arquivos Excel para a área de seleção ou clique em **Selecionar**.
+4. Clique em **Processar e conferir**.
+5. Revise os expurgos e os registros finais.
+6. Publique a nova base após a autenticação no GitHub.

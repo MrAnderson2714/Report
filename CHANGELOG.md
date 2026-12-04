@@ -1,5 +1,13 @@
 ## Histórico de versões
 
+### 1.3.1-drag-drop - 2026-12-04
+- Área de upload convertida em dropzone funcional.
+- Suporte a dragenter, dragover, dragleave e drop.
+- Seleção por clique, teclado Enter/Espaço e arrastar e soltar.
+- Validação de extensões .xlsx e .xls.
+- Exibição dos nomes, quantidade e tamanho total dos arquivos selecionados.
+- README atualizado com link para o CHANGELOG.
+
 ### 1.3.0-premium-ui - 2026-12-04
 - Redesign profissional do cabeçalho, navegação e janela de atualização.
 - Ícones vetoriais incorporados, sem dependência adicional.
