@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {parseSheet,mergeFiles,breakMetrics,deduplicateForMetrics} from '../js/processor.js';
+const columns=['Outra coluna','Tipo O.S 1 *','Contrato','Status da Atividade','Número da O.S 1 *','Data','Cód de Baixa 1 *','Status da O.S 1 *','IMED','Recurso Pai'];
+const matrix=[['titulo'],columns,['ignorar',1,123,'CONCLUIDO',456,'2026-12-02',409,1,'S','R1'],['ignorar',1,123,'SUSPENSO',457,'2026-12-02',100,0,'N','R1'],['ignorar',1,123,'CONCLUIDO',456,'2026-12-01',100,0,'N','R1']];
+const p=parseSheet(matrix,'teste.xlsx');assert.equal(p.stats.suspended,1);assert.equal(p.stats.imported,2);assert.equal(p.rows[0].numero_os,'456');assert.equal(p.rows[0].IMED,'S');assert.equal(mergeFiles([p]).rows.length,2);assert.equal(deduplicateForMetrics(p.rows).length,1);assert.equal(breakMetrics(p.rows).os,1);assert.equal(breakMetrics(p.rows).quebra,1);console.log('OK: importacao e prioridade NAO IMEDIATA');
