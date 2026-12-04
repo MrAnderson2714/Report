@@ -1,4 +1,12 @@
-## Historico de versoes
+## Histórico de versões
+
+### 1.3.0-premium-ui - 2026-12-04
+- Redesign profissional do cabeçalho, navegação e janela de atualização.
+- Ícones vetoriais incorporados, sem dependência adicional.
+- Botões com hierarquia visual por ação: processar, publicar e baixar.
+- Modal estruturado em etapas, com status e tabela de validação aprimorados.
+- Melhorias de contraste, tipografia, espaçamento, responsividade e acessibilidade.
+- Preservação do frame, OAuth GitHub, leitura GZIP e regras operacionais.
 
 ### 1.2.0-dashboard-shell - 2026-12-04
 - painel.html carregado automaticamente no iframe principal do index.
