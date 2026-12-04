@@ -1,4 +1,10 @@
-import assert from 'node:assert/strict';import {parseSheet,mergeFiles,breakMetrics,deduplicateForMetrics} from '../js/processor.js';
-const columns=['Outra coluna','Tipo O.S 1 *','Contrato','Status da Atividade','Número da O.S 1 *','Data','Cód de Baixa 1 *','Status da O.S 1 *','IMED','Recurso Pai'];
-const matrix=[['titulo'],columns,['ignorar',1,123,'CONCLUIDO',456,'2026-12-02',409,1,'S','R1'],['ignorar',1,123,'SUSPENSO',457,'2026-12-02',100,0,'N','R1'],['ignorar',1,123,'CONCLUIDO',456,'2026-12-01',100,0,'N','R1']];
-const p=parseSheet(matrix,'teste.xlsx');assert.equal(p.stats.suspended,1);assert.equal(p.stats.imported,2);assert.equal(p.rows[0].numero_os,'456');assert.equal(p.rows[0].IMED,'S');assert.equal(mergeFiles([p]).rows.length,2);assert.equal(deduplicateForMetrics(p.rows).length,1);assert.equal(breakMetrics(p.rows).os,1);assert.equal(breakMetrics(p.rows).quebra,1);console.log('OK: importacao e prioridade NAO IMEDIATA');
+import assert from 'node:assert/strict';
+import {parseSheet,applyBusinessRules,mergeFiles,migrationAllowed,extractProducts} from './processor.js';
+const header=['Contrato','Data','Status da Atividade','Código IBGE','Tipo de Atividade','Categorias da Capacidade','Produto','Número da O.S 1','Tipo O.S 1','Status da O.S 1','Cód de Baixa 1'];
+const matrix=[header,['10','04/12/2026','Concluído','1','Mudanca de Pacote','Classe 3','','100','87','x','409'],['11','04/12/2026','Concluído','1','Mudanca de Pacote','Classe 3','','101','24','x','409'],['12','04/12/2026','Concluído','1','INST GPON - INST CABO','Classe 3','','102','24','x','409'],['13','04/12/2026','Concluído','1','Outro','Classe 3','','103','43','x','409']];
+const part=parseSheet(matrix,'teste');assert.equal(part.stats.filteredType,1);assert.equal(part.rows.length,3);
+applyBusinessRules([part],{agenda:[],cidades:[{CD_IBGE:1,NM_SEGMENTO_MUNICIPIO:'Mercado Tradicional'}],prd:[]});assert.equal(part.stats.migrationExpurged,1);assert.deepEqual(part.rows.map(x=>x.id_os),['24','43']);assert.equal(mergeFiles([part]).rows.length,2);
+assert.equal(migrationAllowed({id_os:'24','Tipo de Atividade':'Outro','Categorias da Capacidade':'Classe 3'},false,[],'Mercado Tradicional'),false);
+assert.equal(migrationAllowed({id_os:'24','Tipo de Atividade':'INST GPON - INST CABO','Categorias da Capacidade':'Classe 3'},false,[],'Mercado Tradicional'),true);
+const idx=new Map([['fibra600',{DSC_PRODUTO:'FIBRA 600',DSC_TIPO_PRODUTO_ATUAL:'INTERNET',DSC_MEIO_FISICO_ATUAL:'GPON'}]]);assert.equal(extractProducts('123|FIBRA 600|instalado',idx).length,1);
+console.log('OK');
