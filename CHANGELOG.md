@@ -1,10 +1,28 @@
-# Historico de versoes
+## Historico de versoes
 
-## 1.0.0-upload - 2026-12-03
+### 1.2.0-dashboard-shell - 2026-12-04
+- painel.html carregado automaticamente no iframe principal do index.
+- Navegacao no cabecalho entre Painel geral e Visao tecnica.
+- Atualizacao da base movida para modal sobreposto com fundo desfocado.
+- Botao Atualizar base posicionado proximo ao login GitHub.
+- Modal com fechamento pelo X, botao inferior, tecla Esc e clique externo.
+- Fechamento bloqueado durante processamento e publicacao.
+- Cabecalho reduzido para ampliar a area util do dashboard.
+- Versao de edicao exibida no cabecalho.
+- Recarregamento do frame apos publicacao confirmada.
+
+### 1.1.1-gzip - 2026-12-04
+- Leitura de agenda.json.gz, cidades.json.gz e prd.json.gz.
+- Descompactacao GZIP no navegador.
+- Correcao dos caminhos dos cadastros auxiliares.
+
+### 1.1.0-regras-os - 2026-12-04
+- Filtro dos tipos de OS 1, 51, 516, 43, 44 e 24.
+- Expurgo das OS 24 nao elegiveis usando agenda, cidades e produtos.
+- Contadores de tipos e migracoes expurgados na previa.
+
+### 1.0.0-upload - 2026-12-03
 - Interface de upload multiplo e previa de contagens.
 - Deteccao de colunas por nome, independente da posicao e de colunas adicionais.
 - Filtro SUSPENSO e unpivot de ate 10 OS por atividade.
-- Exportacao de base.json para conferencia.
-- Leitura publica inicial da base fornecida.
-- Contrato de autenticacao GitHub e publicacao via Worker preparado, ainda nao configurado.
-- Paginas preliminares de painel e tecnico; formulas finais pendentes de homologacao.
+- Exportacao e publicacao de base.json.
