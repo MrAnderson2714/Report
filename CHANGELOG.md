@@ -1,3 +1,8 @@
+### 1.7.0
+- Fórmulas revisadas, tabela de legenda, tooltips e colunas compactas.
+- Cores de responsabilidade e ranking técnico hierárquico.
+- Cabeçalho homogêneo e metadados de publicação locais.
+
 ### 1.6.0 - 2026-12-04
 - Reconstrução do status conforme expressões KNIME.
 - Recriação de cidades.json.gz com SIGLA.

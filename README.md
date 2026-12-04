@@ -55,3 +55,9 @@ Consulte o [CHANGELOG.md](CHANGELOG.md) para o histórico de versões.
 - Quebra = OS classificadas com `id_quebra = 1` / rota elegível.
 - Canais divididos em Locais e Remotos, com separador visual.
 - A comparação exata com o Excel depende da mesma população e filtros de base/segmento.
+
+## Versão 1.7.0
+- Previsão = finalizada + em campo + pendente. Produtividade = previsão / rota. Quebra = quebra / (rota + quebra).
+- Visão técnica expansível UN > login > código, com filtros de grupo, segmento, UF, cidade, UN, login e código.
+- Histórico de publicação apresentado quando disponível no armazenamento do navegador; não é histórico global do servidor.
+- `cidades.json.gz` conserva SIGLA.
