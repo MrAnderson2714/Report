@@ -1,3 +1,9 @@
+### 1.6.0 - 2026-12-04
+- Reconstrução do status conforme expressões KNIME.
+- Recriação de cidades.json.gz com SIGLA.
+- Canais Locais e Remotos.
+- Correção da identificação de quebras e desatreladas.
+
 ## Histórico de versões
 
 ### 1.5.0-painel-matricial - 2026-12-04

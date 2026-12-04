@@ -48,3 +48,10 @@ npm test
 ```
 
 Consulte o [CHANGELOG.md](CHANGELOG.md) para o histórico de versões.
+
+## Correção 1.6.0
+- `data/cidades.json.gz` foi recriado a partir do cadastro atualizado com `SIGLA` (não usar `COD_BASE`).
+- `status-knime.js` reconstrói STATUS, id_quebra e código DES a partir dos campos publicados.
+- Quebra = OS classificadas com `id_quebra = 1` / rota elegível.
+- Canais divididos em Locais e Remotos, com separador visual.
+- A comparação exata com o Excel depende da mesma população e filtros de base/segmento.
