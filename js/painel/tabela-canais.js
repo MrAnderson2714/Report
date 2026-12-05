@@ -8,7 +8,7 @@ export function renderChannels(el,rows,cols,segment){
  for(const r of rows){const ch=channelName(r.channel);let group=grouped.get(ch);if(!group){group=new Map();grouped.set(ch,group)}
   for(const key of ['TOTAL',`UF:${r.uf}`,`SG:${r.uf}:${r.sigla}`]){let bucket=group.get(key);if(!bucket){bucket=[];group.set(key,bucket)}bucket.push(r)}
  }
- const cell=ch=>`<tr><td class="row-label">${ch}</td>${cols.map((c,i)=>{const m=metrics(grouped.get(ch)?.get(c.key)||[]);return`<td class="${i===0?'total-col ':''}${colorClass(m)}"><div class="metric-cell"><span class="${m.rota===0?'muted-zero':''}">${m.rota}</span><span class="${m.finalizada===0?'muted-zero':''}">${m.finalizada}</span><span class="${m.breaks===0?'muted-zero':''}">${m.breaks}</span><span class="${m.qb===0?'muted-zero':''}">${Math.round(m.qb)}%</span></div></td>`}).join('')}</tr>`;
- const group=(label,list)=>`<tr class="channel-group"><td class="row-label">${label}</td><td colspan="${cols.length}"></td></tr>`+list.map(cell).join('');
+ const cell=(ch,i)=>`<tr class="channel-alt-${i%2}"><td class="row-label">${ch}</td>${cols.map((c,i)=>{const m=metrics(grouped.get(ch)?.get(c.key)||[]);return`<td class="${i===0?'total-col ':''}${c.kind==='uf'?'uf ':''}${colorClass(m)}"><div class="metric-cell"><span class="${m.rota===0?'muted-zero':''}">${m.rota}</span><span class="${m.finalizada===0?'muted-zero':''}">${m.finalizada}</span><span class="${m.breaks===0?'muted-zero':''}">${m.breaks}</span><span class="${m.qb===0?'muted-zero':''}">${Math.round(m.qb)}%</span></div></td>`}).join('')}</tr>`;
+ const group=(label,list)=>`<tr class="channel-group channel-alt-${label==='LOCAIS'?1:0}"><td class="row-label">${label}</td><td colspan="${cols.length}"></td></tr>`+list.map(cell).join('');
  el.innerHTML=headerHtml(cols,segment)+`<tbody>${group('LOCAIS',LOCAL)}${group('REMOTOS',REMOTE)}</tbody>`;
 }

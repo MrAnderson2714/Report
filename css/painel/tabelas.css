@@ -38,3 +38,19 @@
 body.dark-theme .matrix td.good,body.dark-theme .matrix td.warn,body.dark-theme .matrix td.bad,body.dark-theme .matrix td.technical,body.dark-theme .matrix td.commercial,body.dark-theme .matrix td.other,
 body.dark-theme .matrix td.good *,body.dark-theme .matrix td.warn *,body.dark-theme .matrix td.bad *,body.dark-theme .matrix td.technical *,body.dark-theme .matrix td.commercial *,body.dark-theme .matrix td.other *{color:#171717!important;text-shadow:none!important}
 body.dark-theme .matrix td .muted-zero{color:#59636d!important}
+
+/* v1.8.6 visual hierarchy */
+.matrix.summary tbody tr.highlight-rota td{background:#bfbfbf!important;color:#171717!important}
+.matrix.summary tbody tr.highlight-finalizada td{background:#ffc000!important;color:#171717!important}
+.matrix.summary tbody tr.highlight-liberada td{background:#da291c!important;color:#fff!important}
+.matrix.summary tbody tr.highlight-liberada td span{color:#fff!important}
+.matrix.compact tbody tr.channel-alt-1 td.row-label,.matrix.compact tbody tr.channel-alt-1 td:not(.good):not(.warn):not(.bad):not(.empty){background:#e5e5e5!important;color:#171717!important}
+.matrix.compact tbody tr.channel-alt-0 td.row-label,.matrix.compact tbody tr.channel-alt-0 td:not(.good):not(.warn):not(.bad):not(.empty){background:#fff!important;color:#171717!important}
+.matrix.compact tbody tr.channel-group td{background:#e5e5e5!important;color:#171717!important}
+/* Only the outer edges of TOTAL and UF are emphasized; internal grid unchanged. */
+.matrix th.total-col,.matrix td.total-col,.matrix th.uf,.matrix td.uf{border-left:2px solid #171717!important;border-right:2px solid #171717!important}
+.matrix thead th.total-col,.matrix thead th.uf{border-top:2px solid #171717!important}
+.matrix tbody tr:last-child td.total-col,.matrix tbody tr:last-child td.uf{border-bottom:2px solid #171717!important}
+body.dark-theme .matrix th.total-col,body.dark-theme .matrix td.total-col,body.dark-theme .matrix th.uf,body.dark-theme .matrix td.uf{border-left-color:#e5e5e5!important;border-right-color:#e5e5e5!important}
+body.dark-theme .matrix.summary tbody tr.highlight-rota td,body.dark-theme .matrix.summary tbody tr.highlight-finalizada td{color:#171717!important}
+body.dark-theme .matrix.summary tbody tr.highlight-liberada td{color:#fff!important}

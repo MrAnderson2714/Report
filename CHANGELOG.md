@@ -1,3 +1,8 @@
+### v1.8.6
+- Data maxima dos registros e data de modificacao dos arquivos exibidas separadamente.
+- Destaque ROTA, FINALIZADA e LIBERADA; linha de imediatadas removida da exibicao.
+- Alternancia de canais e bordas externas de TOTAL/UF reforcadas.
+
 ### v1.8.5
 - Agregacao de canais em uma unica passagem, reduzindo o custo da troca de grupo.
 - Recorte da exportacao PNG na ultima linha de codigos ofensores.
