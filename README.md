@@ -64,3 +64,21 @@ Consulte o [CHANGELOG.md](CHANGELOG.md) para o histórico de versões.
 
 ### Nota de publicação v1.8.1
 A base incluída foi reprocessada exclusivamente do Excel Nordeste disponível. Para publicar também Bahia/Sergipe, processe e consolide a respectiva origem antes de substituir o conjunto regional. O fluxo de novos uploads ainda deve ser homologado contra as regras de atribuição e quebra anterior.
+
+
+## Versão 1.8.8: apresentação das matrizes
+
+Esta versão consolida a atualização incremental sobre o projeto completo, incluindo os arquivos de `data/` já existentes no repositório original, **sem reprocessá-los**.
+
+- **Tabela 1, Resumo Operacional:** ROTA em `#BFBFBF` com texto preto; FINALIZADA em `#FFC000` com texto preto; LIBERADA + DESATRELADA em `#DA291C` com texto branco. As demais linhas conservam a apresentação anterior.
+- **Tabela 2, % Quebra por Canal:** divisores LOCAIS e REMOTOS em `#4B4F55`, com texto branco em negrito. Bordas externas das colunas TOTAL e UF continuam visíveis.
+- **Tabela 4, Total de Quebras:** cabeçalho da primeira coluna identifica `INDICADOR` e `QUEBRA [VOLUME]`. A primeira coluna mostra as descrições dos códigos na ordem do ranking TOTAL; textos normalizados em maiúsculas sem diacríticos, com largura fixa de 160 px, sem quebra de linha e com tooltip completo.
+- **Fórmula oficial de % QUEBRA:** `QUEBRA / (FINALIZADA + QUEBRA) × 100`. ND inclui todos os tipos `1`, `51` e `516`; PME é o subconjunto ND com segmentação PME.
+
+### Arquivos de apresentação da v1.8.8
+
+`js/painel/ajustes188.js` injeta `css/painel/ajustes188.css` durante a renderização. As tabelas atualizadas são `tabela-resumo.js`, `tabela-canais.js` e `tabela-quebras.js`. Não é necessário alterar os arquivos da pasta `data/` para aplicar esta atualização visual.
+
+### Publicação
+
+Publique **todo o conteúdo** da pasta `Report-main/` na raiz do repositório, mantendo os caminhos relativos. Em seguida, recarregue a página sem cache (`Ctrl + F5`). Para mudanças apenas de apresentação, não é necessário reenviar as planilhas Excel.

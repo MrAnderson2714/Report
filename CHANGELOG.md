@@ -1,3 +1,10 @@
+### v1.8.8 (consolidação completa)
+- Integração da atualização incremental 1.8.8 ao projeto completo do GitHub.
+- Resumo Operacional: restauração das cores ROTA (#BFBFBF), FINALIZADA (#FFC000) e LIBERADA + DESATRELADA (#DA291C).
+- Canais: divisores LOCAIS e REMOTOS em #4B4F55, branco e negrito; contornos TOTAL/UF preservados.
+- Total de Quebras: QUEBRA [VOLUME] no cabeçalho, descrições normalizadas na primeira coluna fixa (160 px), sem quebra de linha, com tooltip.
+- README atualizado com regras de uso e fórmula homologada de quebra; arquivos da pasta data preservados integralmente.
+
 ### v1.8.7
 - Remove fundos especiais da tabela 1.
 - Restaura LOCAIS/REMOTOS e mantem bordas continuas em TOTAL/UF.
