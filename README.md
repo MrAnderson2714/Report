@@ -1,3 +1,10 @@
+## v1.8.21 - KPI DATA ATUALIZACAO apos F5 (05/12/2026)
+- Corrigido `js/upload.js`: `renderHistory()` agora e executado na inicializacao, depois de `session()` e `published()`. Antes era chamado somente apos publicar.
+- `data/publication.json` passa a ter prioridade sobre `localStorage`, evitando dados locais desatualizados sobreporem a publicacao oficial.
+- Mantido fallback local somente quando o JSON nao contem data valida ou nao pode ser lido.
+- Preservados Worker, regras de negocio, tabelas e os arquivos da pasta `data/`.
+- Nao testado em GitHub Pages; conferir URL, cache e fuso horario no navegador de producao.
+
 ## v1.8.20 - Worker integrado para persistencia atomica (05/12/2026)
 - Origem: pacote v1.8.19 recebido, mais codigo real do Cloudflare Worker fornecido na conversa.
 - `worker/worker.js`: preservados endpoints OAuth, sessao Bearer, KV e verificacao de escrita. `POST /publish` agora valida `publicationMetadata` e cria commit atomico para `data/base.json` e `data/publication.json` usando Git Trees API.

@@ -13,7 +13,7 @@ $('download').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(
 // Uma resposta HTTP 2xx so e suficiente se houver confirmacao explicita do commit.
 if(!b.commit||typeof b.commit!=='string')throw Error('Worker nao confirmou o commit de base.json. Verifique o historico no GitHub antes de tentar novamente.');
 const sharedMetadata=b.metadataPublished===true;if(!sharedMetadata)throw Error('A base pode ter sido publicada, mas o Worker não confirmou data/publication.json. Não repita a publicação antes de verificar o commit no GitHub.');
-status(`Base e metadados confirmados pelo Worker. Commit: ${b.commit}.`);localStorage.setItem('report_publication_meta',JSON.stringify({files:(processedSourceMetadata?.files||[]).map(x=>({name:x.name,sourceModified:Date.parse(x.sourceModifiedAt)})),by:user?.login||null,publishedAt:new Date().toISOString(),maxDate:processedSourceMetadata?.maxSourceModifiedAt?Date.parse(processedSourceMetadata.maxSourceModifiedAt):null}));await renderHistory();await published();$('dashboardFrame').contentWindow.location.reload()}catch(e){status('Publicação não concluída: '+e.message,true)}finally{busy=false;$('publish').disabled=!user}};await session();await published();
+status(`Base e metadados confirmados pelo Worker. Commit: ${b.commit}.`);localStorage.setItem('report_publication_meta',JSON.stringify({files:(processedSourceMetadata?.files||[]).map(x=>({name:x.name,sourceModified:Date.parse(x.sourceModifiedAt)})),by:user?.login||null,publishedAt:new Date().toISOString(),maxDate:processedSourceMetadata?.maxSourceModifiedAt?Date.parse(processedSourceMetadata.maxSourceModifiedAt):null}));await renderHistory();await published();$('dashboardFrame').contentWindow.location.reload()}catch(e){status('Publicação não concluída: '+e.message,true)}finally{busy=false;$('publish').disabled=!user}};await session();await published();await renderHistory();
 
 function buildSourceMetadata(files){
  const items=[...files].map(f=>({name:f.name,sourceModifiedAt:Number.isFinite(Number(f.lastModified))&&Number(f.lastModified)>0?new Date(Number(f.lastModified)).toISOString():null}));
@@ -36,9 +36,8 @@ async function renderHistory(){
    if(source&&Number.isFinite(sourceTimestamp(source)))shared={date:sourceTimestamp(source),publishedAt:Date.parse(meta.publishedAt)||0};}
  }catch{}
  const localDate=Number(local?.maxDate)||0;
- const localPublished=Date.parse(local?.publishedAt)||0;
- // Evitar que um publication.json antigo substitua a data da publicacao local mais recente.
- const chosen=shared&&(!localDate||shared.publishedAt>=localPublished)?shared.date:localDate;
+  // O JSON compartilhado e a fonte oficial; o armazenamento local e apenas fallback.
+ const chosen=shared?shared.date:localDate;
  stamp.textContent=chosen?formatSourceDate(chosen):'Não informada';
  stamp.title=shared&&chosen===shared.date?'Metadados compartilhados do repositório':localDate?'Data armazenada neste navegador; não compartilhada entre usuários':'Sem data de origem publicada';
 }
