@@ -1,0 +1,17 @@
+/* v1.8.8: ajustes de apresentacao. Sem alteracoes de dados. */
+.matrix.summary tbody tr.highlight-rota td{background:#bfbfbf!important;color:#171717!important}
+.matrix.summary tbody tr.highlight-finalizada td{background:#ffc000!important;color:#171717!important}
+.matrix.summary tbody tr.highlight-liberada td{background:#da291c!important;color:#fff!important}
+.matrix.summary tbody tr.highlight-liberada td *{color:#fff!important}
+.matrix.compact tbody tr.channel-group td,.matrix.compact tbody tr.channel-group td.row-label{background:#4b4f55!important;color:#fff!important;font-weight:800!important;font-style:normal!important}
+.matrix.compact tbody tr.channel-group td.total-col,.matrix.compact tbody tr.channel-group td.uf{border-left:2px solid #171717!important;border-right:2px solid #171717!important}
+.matrix.breaks th.row-label,.matrix.breaks td.row-label{width:160px!important;min-width:160px!important;max-width:160px!important;box-sizing:border-box!important}
+.matrix.breaks .break-descriptions{padding:0 5px!important;vertical-align:top!important;text-align:left!important;background:#fff!important;color:#2d291c!important}
+.matrix.breaks .break-description{height:18px;line-height:18px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-size:9px;font-weight:400}
+.matrix.breaks .break-list{margin:0!important;padding:0!important;align-items:stretch!important}
+.matrix.breaks .break-item{min-height:18px;line-height:18px;padding:0 2px!important;box-sizing:border-box!important}
+.matrix.breaks td{vertical-align:top!important;background:#fff!important}
+body.dark-theme .matrix.breaks .break-descriptions,body.dark-theme .matrix.breaks td{background:#27313e!important;color:#f3f6fa!important}
+body.dark-theme .matrix.compact tbody tr.channel-group td{background:#4b4f55!important;color:#fff!important}
+body.dark-theme .matrix.summary tbody tr.highlight-rota td,body.dark-theme .matrix.summary tbody tr.highlight-finalizada td{color:#171717!important}
+body.dark-theme .matrix.summary tbody tr.highlight-liberada td{color:#fff!important}
