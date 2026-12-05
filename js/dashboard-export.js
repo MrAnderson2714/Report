@@ -8,7 +8,7 @@ export async function exportDashboard(frame){
  const model=tables.map(table=>{
   const head=table.querySelector('thead tr');const n=head?.cells.length||0;
   const widths=Array.from({length:n},(_,i)=>i===0?160:43);
-  const rows=[...table.querySelectorAll('tr')].map(tr=>({cells:[...tr.cells],height:tr.classList.contains('channel-group')?24:tr.closest('thead')?29:tr.querySelector('.metric-cell')?39:tr.querySelector('.break-list')?Math.max(80,tr.querySelectorAll('.break-item').length*18):26}));
+  const rows=[...table.querySelectorAll('tr')].map(tr=>({cells:[...tr.cells],height:tr.classList.contains('channel-group')?24:tr.closest('thead')?29:tr.querySelector('.metric-cell')?39:tr.querySelector('.break-list')?Math.max(24,Math.max(0,...[...tr.querySelectorAll('.break-list')].map(list=>list.children.length))*18+6):26}));
   return{table,rows,widths,width:widths.reduce((a,b)=>a+b,0)};
  });
  const width=Math.ceil(Math.max(...model.map(m=>m.width))+pad*2);

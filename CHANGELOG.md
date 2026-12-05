@@ -1,3 +1,8 @@
+### v1.8.5
+- Agregacao de canais em uma unica passagem, reduzindo o custo da troca de grupo.
+- Recorte da exportacao PNG na ultima linha de codigos ofensores.
+- Base e formulas mantidas.
+
 ### v1.8.4
 - Larguras unificadas entre as quatro tabelas e titulos alinhados.
 - Contraste melhorado no modo escuro.
