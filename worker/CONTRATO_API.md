@@ -27,3 +27,7 @@ Permitir apenas a origem configurada de GitHub Pages, `Access-Control-Allow-Cred
 ## Extensão obrigatória v1.8.13: persistência da DATA ATUALIZAÇÃO
 
 O POST /publish recebe `publicationMetadata` com `schemaVersion`, `maxSourceModifiedAt` (ISO 8601), `files` (`name`, `sourceModifiedAt`) e `publishedBy`. O backend DEVE validar datas, nomes, sessão e autorização, gravar `data/base.json` e `data/publication.json` no mesmo commit Git (Git Trees API), usando o SHA atual da branch para impedir conflitos. Definir `publishedAt` no servidor após confirmação. Retornar `metadataPublished: true` SOMENTE se ambos os arquivos estiverem no commit confirmado. Caso contrário, responder erro, sem confirmar publicação. Não confiar em datas inventadas nem em metadados de cliente não validados. O frontend lê `data/publication.json` com `cache: no-store` a cada carregamento. O Worker atual é externo e precisa ser adaptado separadamente; este repositório não inclui seu código.
+
+## Compatibilidade v1.8.14 com Worker legado
+
+O frontend aceita `POST /publish` com HTTP 2xx e JSON contendo `commit` string nao vazia para confirmar apenas a publicacao de `data/base.json`. `metadataPublished: true` confirma adicionalmente os metadados compartilhados. Ausencia de `commit` e falha HTTP nao sao sucesso. A data fica em `localStorage` no navegador que publicou quando o Worker nao atualiza `data/publication.json`. Para sincronizacao entre dispositivos, implementar publicacao atomica dos dois arquivos no Worker, conforme a extensao v1.8.13 acima.

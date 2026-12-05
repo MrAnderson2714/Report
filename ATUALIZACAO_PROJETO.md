@@ -1,3 +1,13 @@
+## v1.8.14 (05/12/2026) - Compatibilidade de publicação
+
+- `js/upload.js`: aceita resposta de publicação legada **somente** quando o Worker retorna HTTP de sucesso e `commit` não vazio. Não exige `metadataPublished: true` para confirmar `base.json`.
+- Mensagem de sucesso distingue commit da base e sincronização dos metadados; ausência de confirmação de commit gera erro, não sucesso presumido.
+- DATA ATUALIZAÇÃO: data do arquivo de origem persistida localmente após publicação confirmada; prioriza `data/publication.json` quando disponível e atual, com indicação da origem no tooltip. Seleção de Excel não altera a data publicada.
+- `index.html` e versão do painel atualizados para v1.8.14.
+- `data/` preservada byte a byte. Nenhuma regra de cálculo ou deduplicação alterada.
+- **Limitação**: para data compartilhada entre navegadores, adaptar o Cloudflare Worker para publicar `data/publication.json` no mesmo commit de `base.json`. A implementação do Worker não integra este pacote.
+- **Validação necessária**: teste de publicação real com Worker, inspeção do commit no GitHub e homologação visual no navegador.
+
 # Acompanhamento do Dashboard Report
 
 ## 05/12/2026 - Ajuste visual v1.8.12
