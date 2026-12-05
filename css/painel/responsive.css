@@ -1,0 +1,3 @@
+@media(max-width:900px){.toolbar{align-items:flex-start}.filters{width:100%;overflow-x:auto}.matrix .row-label{min-width:155px;max-width:155px}.matrix .total-col{left:155px}.matrix th,.matrix td{min-width:54px}.metric-cell{width:54px}.panel-title{align-items:flex-start;flex-direction:column}}@media print{.toolbar{position:static}.table-scroll{overflow:visible}.panel{break-inside:avoid}}
+
+@media(max-width:900px){.matrix .row-label{min-width:132px;max-width:132px}.matrix .total-col{left:132px}.matrix th,.matrix td{min-width:43px}.metric-cell{width:43px}}

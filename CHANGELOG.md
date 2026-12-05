@@ -1,0 +1,243 @@
+## v1.8.24 - hotfix de cache e print (05/12/2026)
+- Causa comprovada: `index.html` da v1.8.23 ainda importava `js/dashboard-tools.js?v=1.8.14`, podendo manter o exportador antigo em cache.
+- `index.html`: referencia do modulo de ferramentas atualizada para v1.8.24.
+- `js/dashboard-tools.js`: dependencia `dashboard-export.js` versionada em v1.8.24.
+- `js/dashboard-export.js`: corrigido posicionamento de texto alinhado a direita, utilizado na data de atualizacao no cabecalho do PNG.
+- Mantidas as melhorias v1.8.23 de descricoes individuais e coluna dimensionada.
+- Base operacional, Worker, filtros e calculos inalterados.
+- Teste real no navegador de producao: NAO VALIDADO.
+
+## v1.8.23 - exportacao PNG (05/12/2026)
+- Origem: ZIP integral v1.8.22 recebido do usuario.
+- `js/dashboard-export.js`: cabecalho RESUMO OPERACIONAL inclui `ATUALIZAÇÃO: DD/MM/YYYY HH:MM:SS`, lendo `dataFreshnessValue` do dashboard.
+- Exportacao de TOTAL DE QUEBRAS desenha individualmente cada `.break-description`, alinhada verticalmente aos codigos, em vez de concatenar a descricao inteira em uma celula.
+- Largura da coluna de descricoes no PNG calculada conforme o maior texto, evitando truncamento pelo limite anterior de 160 px. Tabelas interativas permanecem inalteradas.
+- `js/dashboard-tools.js` e `index.html`: referencias versionadas para evitar cache antigo.
+- Nenhuma alteracao nos JSON, regras operacionais ou Worker.
+- Validacao visual real do PNG no navegador: PENDENTE.
+
+## v1.8.22 - sincronizacao de publicacao e carregamento (05/12/2026)
+- Apos confirmar o commit, o upload aguarda `data/base.json` refletir exatamente os registros publicados e `data/publication.json` refletir a data maxima.
+- Busca sem cache com parametro exclusivo por requisicao; verifica disponibilidade por ate 90 segundos sem mostrar tabelas antigas como novas.
+- Recarrega iframe com token exclusivo e aguarda sinal `report-data-ready` apos `loadAll`, normalizacao, deduplicacao e renderizacao. Em erro, mantem modal aberto e informa a pendencia.
+- Botao Fechar e voltar ao painel executa sincronizacao pendente; nao libera painel desatualizado.
+- Nenhuma alteracao nas regras de negocio, nos JSON operacionais ou no Worker.
+- Pendente homologacao real de propagacao GitHub Pages e navegadores.
+
+## v1.8.21 - KPI DATA ATUALIZACAO apos F5 (05/12/2026)
+- Corrigido `js/upload.js`: `renderHistory()` agora e executado na inicializacao, depois de `session()` e `published()`. Antes era chamado somente apos publicar.
+- `data/publication.json` passa a ter prioridade sobre `localStorage`, evitando dados locais desatualizados sobreporem a publicacao oficial.
+- Mantido fallback local somente quando o JSON nao contem data valida ou nao pode ser lido.
+- Preservados Worker, regras de negocio, tabelas e os arquivos da pasta `data/`.
+- Nao testado em GitHub Pages; conferir URL, cache e fuso horario no navegador de producao.
+
+## v1.8.20 - Worker integrado para persistencia atomica (05/12/2026)
+- Origem: pacote v1.8.19 recebido, mais codigo real do Cloudflare Worker fornecido na conversa.
+- `worker/worker.js`: preservados endpoints OAuth, sessao Bearer, KV e verificacao de escrita. `POST /publish` agora valida `publicationMetadata` e cria commit atomico para `data/base.json` e `data/publication.json` usando Git Trees API.
+- `metadataPublished:true` so e retornado depois de atualizar a referencia da branch com sucesso.
+- Nao alterar `data/publication.json` manualmente no pacote, pois a data deve ser gerada pelo upload real.
+- O Worker deve ser publicado separadamente no Cloudflare; publicar apenas o ZIP no GitHub nao atualiza o Worker.
+- Teste real de OAuth e publicacao no GitHub: NAO EXECUTADO.
+
+## v1.8.19 - persistencia de DATA ATUALIZACAO (05/12/2026)
+- Diagnostico: `data/publication.json` ja existe, mas Worker de producao nao incluido no pacote; `localStorage` nao e fonte compartilhada.
+- `js/upload.js` exige `metadataPublished:true` para declarar publicacao completa; se base foi gravada isoladamente, orienta verificar commit antes de tentar novamente.
+- Adicionado `worker/publication-persistence.js`: funcao de validacao de metadados e commit atomico de `data/base.json` e `data/publication.json` pela Git Trees API, para integrar ao Worker OAuth existente.
+- **PENDENTE:** integrar a funcao no Worker de producao apos validacao de sessao, sem substituir o codigo de OAuth, e testar commit e leitura apos F5. Sem essa integracao a persistencia nao esta implementada em producao.
+- Dados operacionais originais preservados.
+
+## v1.8.18 - 05/12/2026 (origem: v1.8.17 real)
+- Removido o corte de 12 codigos (`slice(0,12)`) no ranking de TOTAL DE QUEBRAS, para todas as colunas.
+- Altura da tabela/listas de ofensores passa a acompanhar o conteudo, sem limite vertical artificial.
+- Mantidos filtros, ordenacao, cores, regras de negocio, dados e fluxo de upload/publicacao da v1.8.17.
+- Arquivos alterados: js/painel/tabela-quebras.js, css/painel/tabelas.css, index.html, painel.html, README.md, CHANGELOG.md, ATUALIZACAO_PROJETO.md.
+- Testes de navegador/GitHub Pages: nao homologados.
+
+## v1.8.17 - correção de timestamp (05/12/2026)
+- Causa comprovada: `formatSourceDate` usava `Date.parse` sobre `File.lastModified` numérico (milissegundos), produzindo `NaN` e exibindo `Não informada`.
+- Criada `sourceTimestamp` para aceitar timestamps numéricos, ISO e epoch em string, rejeitando valores ausentes e inválidos.
+- Corrigida a apresentação na coluna `Modificação do arquivo` e a formatação do KPI quando há metadados disponíveis.
+- O KPI compartilhado **continua dependendo** de publicação efetiva de `data/publication.json` pelo Worker externo. Nenhum valor é inventado a partir de datas de OS.
+- Validação de publicação real, após F5 e em navegadores diferentes: NÃO TESTADA.
+
+
+## v1.8.16 - metadados de origem do upload (05/12/2026)
+- Corrigida a associação da linha da prévia (`nome do Excel / aba`) com o arquivo selecionado (`nome do Excel`), que anteriormente exibia `Não informado`.
+- A coluna **Modificação do arquivo** agora usa `File.lastModified` e o formato `DD/MM/YYYY HH:MM:SS`, com segundos.
+- O maior timestamp de origem continua sendo enviado como `publicationMetadata.maxSourceModifiedAt` ao Worker.
+- **Pendente de homologação externa:** o Worker deve confirmar e persistir `data/publication.json` junto com `data/base.json` no GitHub para que o KPI seja compartilhado após F5 e em outros navegadores. O código do Worker de produção não está neste pacote.
+- Os indicadores, regras operacionais e a base de produção foram preservados.
+
+## v1.8.15: correção da DATA ATUALIZAÇÃO
+
+- A data/hora de referência é o maior `File.lastModified` dos Excel efetivamente processados e publicados, com segundos (`DD/MM/YYYY HH:MM:SS`).
+- Metadados capturados junto ao processamento, evitando divergência se a seleção mudar posteriormente.
+- `POST /publish` recebe `publicationMetadata.maxSourceModifiedAt` e a lista de arquivos com datas ISO.
+- O cartão consulta `data/publication.json` compartilhado e usa armazenamento local somente como fallback no navegador publicador.
+- **Requisito de backend**: o Worker externo deve salvar `data/publication.json` junto de `data/base.json` no GitHub. Sem isso, outros navegadores continuarão sem a data. Não se deve inferir a data a partir de `Data` das OS ou da data do commit.
+- Publicação em produção e atualização do Worker não foram executadas neste pacote.
+
+## v1.8.14 (05/12/2026) - Compatibilidade de publicação
+
+- `js/upload.js`: aceita resposta de publicação legada **somente** quando o Worker retorna HTTP de sucesso e `commit` não vazio. Não exige `metadataPublished: true` para confirmar `base.json`.
+- Mensagem de sucesso distingue commit da base e sincronização dos metadados; ausência de confirmação de commit gera erro, não sucesso presumido.
+- DATA ATUALIZAÇÃO: data do arquivo de origem persistida localmente após publicação confirmada; prioriza `data/publication.json` quando disponível e atual, com indicação da origem no tooltip. Seleção de Excel não altera a data publicada.
+- `index.html` e versão do painel atualizados para v1.8.14.
+- `data/` preservada byte a byte. Nenhuma regra de cálculo ou deduplicação alterada.
+- **Limitação**: para data compartilhada entre navegadores, adaptar o Cloudflare Worker para publicar `data/publication.json` no mesmo commit de `base.json`. A implementação do Worker não integra este pacote.
+- **Validação necessária**: teste de publicação real com Worker, inspeção do commit no GitHub e homologação visual no navegador.
+
+# Histórico de alterações
+
+### v1.8.13 | 05/12/2026
+- Corrigido versionamento visível no index.html, footer e recursos para v1.8.13.
+- KPI DATA ATUALIZAÇÃO lê data/publication.json persistido no repositório, sem depender de localStorage.
+- POST /publish envia metadados de arquivos; sucesso exige confirmação metadataPublished do Worker.
+- Incluído contrato de atualização atômica do Worker, que precisa de implementação externa.
+- Datas históricas não foram inferidas: publicação.json inicia sem data até primeira publicação compatível.
+
+### v1.8.12 | 05/12/2026
+- Corrigida a cor integral das linhas ROTA, FINALIZADA e LIBERADA + DESATRELADA, incluindo título, TOTAL, UF e SIGLA, nos temas claro e escuro.
+- Corrigida a alternância branco/cinza das linhas comuns, incluindo UF em CANCELADA, PENDENTE e % PRODUTIVIDADE.
+- Ajustada a precedência CSS e a versão do recurso para evitar CSS antigo em cache.
+- Sem alterações nos indicadores, regras de negócio ou arquivos de data/.
+
+### v1.8.11 | 05/12/2026
+- Ajustada a precedência dos estilos do modo escuro: texto branco sobre fundo escuro e preto nas células de cores condicionais.
+- Aplicados os destaques de **ROTA** (`#BFBFBF`, preto), **FINALIZADA** (`#FFC000`, preto) e **LIBERADA + DESATRELADA** (`#DA291C`, branco) à linha inteira, inclusive Total, UF e SIGLA, nos dois temas.
+- Mantida a alternância das linhas operacionais comuns e a formatação condicional de % QUEBRA.
+- Reforçado o contraste dos percentuais de responsabilidade e dos códigos de quebra.
+- Compactado o cartão **DATA ATUALIZAÇÃO**; horário máximo de modificação dos Excel exibido em `DD/MM/AAAA HH:mm:ss`.
+- Preservados a pasta `data/`, os filtros e a fórmula homologada `% QUEBRA = QUEBRA / (FINALIZADA + QUEBRA)`.
+- Atualizados `README.md` e adicionada documentação do processo em `PROCESSO_COMPLETO.md` (revisão documental, sem alteração de código).
+
+### v1.8.10
+- Destaques de toda a linha ROTA/FINALIZADA/LIBERADA em modo claro e escuro.
+- Contraste da responsabilidade (branco), codigos de quebra e tecnico % quebra (preto).
+- Data/hora de modificacao do Excel na Etapa 2 e maximo dos arquivos no cabecalho.
+- Remocao de lista de arquivos e identidade duplicada do cabecalho.
+- Dados e formulas preservados.
+
+### v1.8.9
+- Corrige precedencia CSS das cores ROTA, FINALIZADA e LIBERADA + DESATRELADA.
+- Restaura alternancia branco/cinza nas demais linhas, inclusive UFs em EM CAMPO e PREVISAO.
+- Compacta botoes de PNG e tema, mostra nome do GitHub autenticado e renomeia DATA ATUALIZACAO.
+- Dados e regras de calculo preservados.
+
+### v1.8.8 (consolidação completa)
+- Integração da atualização incremental 1.8.8 ao projeto completo do GitHub.
+- Resumo Operacional: restauração das cores ROTA (#BFBFBF), FINALIZADA (#FFC000) e LIBERADA + DESATRELADA (#DA291C).
+- Canais: divisores LOCAIS e REMOTOS em #4B4F55, branco e negrito; contornos TOTAL/UF preservados.
+- Total de Quebras: QUEBRA [VOLUME] no cabeçalho, descrições normalizadas na primeira coluna fixa (160 px), sem quebra de linha, com tooltip.
+- README atualizado com regras de uso e fórmula homologada de quebra; arquivos da pasta data preservados integralmente.
+
+### v1.8.7
+- Remove fundos especiais da tabela 1.
+- Restaura LOCAIS/REMOTOS e mantem bordas continuas em TOTAL/UF.
+- Remove fundos escuros vazios da tabela 4.
+- Inclui correcoes do hotfix de escopo de colunas.
+
+### v1.8.6
+- Data maxima dos registros e data de modificacao dos arquivos exibidas separadamente.
+- Destaque ROTA, FINALIZADA e LIBERADA; linha de imediatadas removida da exibicao.
+- Alternancia de canais e bordas externas de TOTAL/UF reforcadas.
+
+### v1.8.5
+- Agregacao de canais em uma unica passagem, reduzindo o custo da troca de grupo.
+- Recorte da exportacao PNG na ultima linha de codigos ofensores.
+- Base e formulas mantidas.
+
+### v1.8.4
+- Larguras unificadas entre as quatro tabelas e titulos alinhados.
+- Contraste melhorado no modo escuro.
+- Exportacao PNG via desenho direto no Canvas, sem foreignObject ou recursos externos.
+
+### v1.8.3
+- Zeros discretos, canais compactos com percentuais inteiros, cidades por nome.
+- Botões Exportar PNG e Modo escuro.
+- Base e cálculos preservados.
+
+### v1.8.2
+- ND inclui PME; quebra = quebra/(finalizada+quebra).
+- Grade de canais sem margens; resultados centralizados horizontalmente, ranking alinhado ao topo.
+- Rodape institucional visivel com relogio de Brasilia.
+
+### v1.8.1
+- Base Nordeste reprocessada por atribuição, com ID de atividade real e tipo de OS vinculado.
+- Quebra anterior de imediata preservada, contagem consolidada.
+- Matriz de canais com bordas contínuas e valores centralizados.
+- Rodapé institucional com data/hora de Brasília.
+
+### 1.7.0
+- Fórmulas revisadas, tabela de legenda, tooltips e colunas compactas.
+- Cores de responsabilidade e ranking técnico hierárquico.
+- Cabeçalho homogêneo e metadados de publicação locais.
+
+### 1.6.0 - 2026-12-04
+- Reconstrução do status conforme expressões KNIME.
+- Recriação de cidades.json.gz com SIGLA.
+- Canais Locais e Remotos.
+- Correção da identificação de quebras e desatreladas.
+
+## Histórico de versões
+
+### 1.5.0-painel-matricial - 2026-12-04
+- Painel reconstruído em quatro matrizes alinhadas por Total, UF e Sigla.
+- Seleção exclusiva ND, PME, BL e Migração.
+- PME filtra tipos 1, 51 e 516 com Segmentação contendo PME.
+- Fórmula de quebra corrigida para (Liberada + Desatrelada) / Rota.
+- Cores condicionais: verde abaixo de 20%, amarelo de 20% a 24,99% e vermelho a partir de 25%.
+- Inclusão das tabelas de responsabilidade e ranking de códigos de quebra.
+- Remoção da tabela de detalhamento.
+- Arquitetura modular em css/painel, js/painel, worker/painel e tests/painel.
+
+### 1.3.1-drag-drop - 2026-12-04
+- Área de upload convertida em dropzone funcional.
+- Suporte a dragenter, dragover, dragleave e drop.
+- Seleção por clique, teclado Enter/Espaço e arrastar e soltar.
+- Validação de extensões .xlsx e .xls.
+- Exibição dos nomes, quantidade e tamanho total dos arquivos selecionados.
+- README atualizado com link para o CHANGELOG.
+
+### 1.3.0-premium-ui - 2026-12-04
+- Redesign profissional do cabeçalho, navegação e janela de atualização.
+- Ícones vetoriais incorporados, sem dependência adicional.
+- Botões com hierarquia visual por ação: processar, publicar e baixar.
+- Modal estruturado em etapas, com status e tabela de validação aprimorados.
+- Melhorias de contraste, tipografia, espaçamento, responsividade e acessibilidade.
+- Preservação do frame, OAuth GitHub, leitura GZIP e regras operacionais.
+
+### 1.2.0-dashboard-shell - 2026-12-04
+- painel.html carregado automaticamente no iframe principal do index.
+- Navegacao no cabecalho entre Painel geral e Visao tecnica.
+- Atualizacao da base movida para modal sobreposto com fundo desfocado.
+- Botao Atualizar base posicionado proximo ao login GitHub.
+- Modal com fechamento pelo X, botao inferior, tecla Esc e clique externo.
+- Fechamento bloqueado durante processamento e publicacao.
+- Cabecalho reduzido para ampliar a area util do dashboard.
+- Versao de edicao exibida no cabecalho.
+- Recarregamento do frame apos publicacao confirmada.
+
+### 1.1.1-gzip - 2026-12-04
+- Leitura de agenda.json.gz, cidades.json.gz e prd.json.gz.
+- Descompactacao GZIP no navegador.
+- Correcao dos caminhos dos cadastros auxiliares.
+
+### 1.1.0-regras-os - 2026-12-04
+- Filtro dos tipos de OS 1, 51, 516, 43, 44 e 24.
+- Expurgo das OS 24 nao elegiveis usando agenda, cidades e produtos.
+- Contadores de tipos e migracoes expurgados na previa.
+
+### 1.0.0-upload - 2026-12-03
+- Interface de upload multiplo e previa de contagens.
+- Deteccao de colunas por nome, independente da posicao e de colunas adicionais.
+- Filtro SUSPENSO e unpivot de ate 10 OS por atividade.
+- Exportacao e publicacao de base.json.
+
+## v1.8.24 - revisao de limpeza do repositorio (05/12/2026)
+- Origem: exportacao atual `Report-main.txt` fornecida pelo usuario. Versionamento funcional mantido em v1.8.24.
+- Removidos apenas dois modulos sem referencias de execucao: `worker/publication-persistence.js` (logica de publicacao incorporada no `worker/worker.js`) e `worker/painel/agregacoes.worker.js` (nenhuma pagina instancia esse Worker).
+- Preservados os tres HTML, CSS, JS de producao, `worker/worker.js`, contrato API, dados JSON/GZ, testes, fixtures e configuracao.
+- Nenhum calculo, fluxo de autenticacao, regra de negocio ou referencia de script foi alterado.
+- Teste real no GitHub Pages e Cloudflare: NAO EXECUTADO.
+- Antes de apagar o repositorio remoto, preservar backup dos JSON atuais e confirmar que a exportacao recebida corresponde ao ultimo commit.
