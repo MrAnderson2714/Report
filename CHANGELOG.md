@@ -1,3 +1,12 @@
+## v1.8.15: correção da DATA ATUALIZAÇÃO
+
+- A data/hora de referência é o maior `File.lastModified` dos Excel efetivamente processados e publicados, com segundos (`DD/MM/YYYY HH:MM:SS`).
+- Metadados capturados junto ao processamento, evitando divergência se a seleção mudar posteriormente.
+- `POST /publish` recebe `publicationMetadata.maxSourceModifiedAt` e a lista de arquivos com datas ISO.
+- O cartão consulta `data/publication.json` compartilhado e usa armazenamento local somente como fallback no navegador publicador.
+- **Requisito de backend**: o Worker externo deve salvar `data/publication.json` junto de `data/base.json` no GitHub. Sem isso, outros navegadores continuarão sem a data. Não se deve inferir a data a partir de `Data` das OS ou da data do commit.
+- Publicação em produção e atualização do Worker não foram executadas neste pacote.
+
 ## v1.8.14 (05/12/2026) - Compatibilidade de publicação
 
 - `js/upload.js`: aceita resposta de publicação legada **somente** quando o Worker retorna HTTP de sucesso e `commit` não vazio. Não exige `metadataPublished: true` para confirmar `base.json`.
