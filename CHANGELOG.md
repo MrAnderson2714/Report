@@ -1,3 +1,12 @@
+## v1.8.23 - exportacao PNG (05/12/2026)
+- Origem: ZIP integral v1.8.22 recebido do usuario.
+- `js/dashboard-export.js`: cabecalho RESUMO OPERACIONAL inclui `ATUALIZAÇÃO: DD/MM/YYYY HH:MM:SS`, lendo `dataFreshnessValue` do dashboard.
+- Exportacao de TOTAL DE QUEBRAS desenha individualmente cada `.break-description`, alinhada verticalmente aos codigos, em vez de concatenar a descricao inteira em uma celula.
+- Largura da coluna de descricoes no PNG calculada conforme o maior texto, evitando truncamento pelo limite anterior de 160 px. Tabelas interativas permanecem inalteradas.
+- `js/dashboard-tools.js` e `index.html`: referencias versionadas para evitar cache antigo.
+- Nenhuma alteracao nos JSON, regras operacionais ou Worker.
+- Validacao visual real do PNG no navegador: PENDENTE.
+
 ## v1.8.22 - sincronizacao de publicacao e carregamento (05/12/2026)
 - Apos confirmar o commit, o upload aguarda `data/base.json` refletir exatamente os registros publicados e `data/publication.json` refletir a data maxima.
 - Busca sem cache com parametro exclusivo por requisicao; verifica disponibilidade por ate 90 segundos sem mostrar tabelas antigas como novas.

@@ -9,7 +9,7 @@ export async function exportDashboard(frame){
  const model=tables.map(table=>{
   const head=table.querySelector('thead tr');const n=head?.cells.length||0;
   const widths=Array.from({length:n},(_,i)=>i===0?(table.id==='breakTable'?280:160):43);
-  if(table.id==='breakTable'){const descriptions=[...table.querySelectorAll('.break-description')].map(el=>el.textContent.trim());widths[0]=Math.max(280,Math.min(490,Math.ceil(Math.max(0,...descriptions.map(t=>t.length))*5.7+12)))}
+  if(table.id==='breakTable'){const descriptions=[...table.querySelectorAll('.break-description')].map(el=>el.textContent.trim());widths[0]=Math.max(280,Math.ceil(Math.max(0,...descriptions.map(t=>t.length))*6.5+16))}
   const rows=[...table.querySelectorAll('tr')].map(tr=>({cells:[...tr.cells],height:tr.classList.contains('channel-group')?24:tr.closest('thead')?29:tr.querySelector('.metric-cell')?39:tr.querySelector('.break-list')?Math.max(24,Math.max(0,...[...tr.querySelectorAll('.break-list')].map(list=>list.children.length))*18+6):26}));
   return{table,rows,widths,width:widths.reduce((a,b)=>a+b,0)};
  });
