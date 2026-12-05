@@ -111,3 +111,11 @@
 - Nenhum calculo, fluxo de autenticacao, regra de negocio ou referencia de script foi alterado.
 - Teste real no GitHub Pages e Cloudflare: NAO EXECUTADO.
 - Antes de apagar o repositorio remoto, preservar backup dos JSON atuais e confirmar que a exportacao recebida corresponde ao ultimo commit.
+
+## v1.8.25 - alinhamento de colunas na exportacao PNG (05/12/2026)
+- Origem: pacote limpo v1.8.24, sem alterar dados ou regras operacionais.
+- `js/dashboard-export.js`: primeira coluna passa a ter largura identica (160 unidades canvas) em todas as quatro tabelas; TOTAL ND e cidades ficam nas mesmas coordenadas horizontais.
+- Descricoes de quebra longas sao truncadas somente no PNG com `...` dentro da largura fixa, preservando o texto integral no dashboard.
+- Ajustada a rotina de truncamento por largura medida para nao acumular reticencias nem cortar texto que caiba.
+- `index.html` e `js/dashboard-tools.js`: referencias atualizadas para v1.8.25, evitando cache do exportador anterior.
+- Homologacao visual em navegador real: PENDENTE.
