@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+### v1.8.12 | 05/12/2026
+- Corrigida a cor integral das linhas ROTA, FINALIZADA e LIBERADA + DESATRELADA, incluindo título, TOTAL, UF e SIGLA, nos temas claro e escuro.
+- Corrigida a alternância branco/cinza das linhas comuns, incluindo UF em CANCELADA, PENDENTE e % PRODUTIVIDADE.
+- Ajustada a precedência CSS e a versão do recurso para evitar CSS antigo em cache.
+- Sem alterações nos indicadores, regras de negócio ou arquivos de data/.
+
 ### v1.8.11 | 05/12/2026
 - Ajustada a precedência dos estilos do modo escuro: texto branco sobre fundo escuro e preto nas células de cores condicionais.
 - Aplicados os destaques de **ROTA** (`#BFBFBF`, preto), **FINALIZADA** (`#FFC000`, preto) e **LIBERADA + DESATRELADA** (`#DA291C`, branco) à linha inteira, inclusive Total, UF e SIGLA, nos dois temas.

@@ -1,6 +1,6 @@
 # Report | Quebra de Agenda
 
-**Versão documentada:** 1.8.11  
+**Versão documentada:** 1.8.12  
 **Responsável pelo projeto:** MARCIO ANDERSON NUNES DE CASTRO  
 **Contato:** marcio.andersoncastro@claro.com.nr
 
@@ -75,3 +75,7 @@ npm test
 O comando executa os seis testes existentes. Para publicar, copie o **conteúdo** de `Report-main/` para a raiz do repositório e preserve os caminhos. Faça backup de `data/` antes de substituir arquivos de produção. A v1.8.11 não reprocessou a pasta `data/`.
 
 Para descrição técnica detalhada, consulte [PROCESSO_COMPLETO.md](PROCESSO_COMPLETO.md) e [CHANGELOG.md](CHANGELOG.md).
+
+## Ajuste visual v1.8.12
+
+No Resumo Operacional, ROTA (#BFBFBF), FINALIZADA (#FFC000) e LIBERADA + DESATRELADA (#DA291C) mantêm a cor em todas as células, inclusive TOTAL, UF e SIGLA, em ambos os temas. As demais linhas operacionais mantêm alternância branco/cinza no tema claro, inclusive colunas de UF. A linha % QUEBRA mantém suas cores condicionais. Nenhuma regra de cálculo ou dado foi alterado.

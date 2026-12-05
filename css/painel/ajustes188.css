@@ -58,3 +58,28 @@ body #summaryTable tbody tr.highlight-rota td *,body.dark-theme #summaryTable tb
 body #summaryTable tbody tr.highlight-liberada td *,body.dark-theme #summaryTable tbody tr.highlight-liberada td *{color:#fff!important}
 body:not(.dark-theme) #summaryTable tbody tr.summary-normal:nth-child(odd) td.uf{background:#fff!important;color:#2d291c!important}
 body:not(.dark-theme) #summaryTable tbody tr.summary-normal:nth-child(even) td.uf{background:#e5e5e5!important;color:#2d291c!important}
+
+/* v1.8.12: paleta integral do resumo, inclusive TOTAL e UF, em ambos os temas.
+   A especificidade abaixo supera os estilos legados de colunas e tema. */
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-rota > td,
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-rota > td.row-label,
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-rota > td.total-col,
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-rota > td.uf{background-color:#bfbfbf!important;color:#171717!important}
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-finalizada > td,
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-finalizada > td.row-label,
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-finalizada > td.total-col,
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-finalizada > td.uf{background-color:#ffc000!important;color:#171717!important}
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-liberada > td,
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-liberada > td.row-label,
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-liberada > td.total-col,
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-liberada > td.uf{background-color:#da291c!important;color:#fff!important}
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-rota > td *,
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-finalizada > td *{color:#171717!important}
+:is(body,body.dark-theme) .matrix.summary tbody tr.highlight-liberada > td *{color:#fff!important}
+body:not(.dark-theme) .matrix.summary tbody tr.summary-normal:nth-child(odd) > td,
+body:not(.dark-theme) .matrix.summary tbody tr.summary-normal:nth-child(odd) > td.uf,
+body:not(.dark-theme) .matrix.summary tbody tr.summary-normal:nth-child(odd) > td.total-col{background-color:#fff!important;color:#2d291c!important}
+body:not(.dark-theme) .matrix.summary tbody tr.summary-normal:nth-child(even) > td,
+body:not(.dark-theme) .matrix.summary tbody tr.summary-normal:nth-child(even) > td.uf,
+body:not(.dark-theme) .matrix.summary tbody tr.summary-normal:nth-child(even) > td.total-col{background-color:#e5e5e5!important;color:#2d291c!important}
+body.dark-theme .matrix.summary tbody tr.summary-normal > td{background-color:#27313e!important;color:#f3f6fa!important}
