@@ -5,9 +5,11 @@ export async function exportDashboard(frame){
  const tables=['summaryTable','channelTable','responsibilityTable','breakTable'].map(id=>doc.getElementById(id));
  if(tables.some(t=>!t||t.rows.length<2))throw Error('Aguarde o carregamento das quatro tabelas.');
  const win=frame.contentWindow,scale=1.5,pad=20;
+ const updated=document.getElementById('dataFreshnessValue')?.textContent?.trim()||'Não informada';
  const model=tables.map(table=>{
   const head=table.querySelector('thead tr');const n=head?.cells.length||0;
-  const widths=Array.from({length:n},(_,i)=>i===0?160:43);
+  const widths=Array.from({length:n},(_,i)=>i===0?(table.id==='breakTable'?280:160):43);
+  if(table.id==='breakTable'){const descriptions=[...table.querySelectorAll('.break-description')].map(el=>el.textContent.trim());widths[0]=Math.max(280,Math.min(490,Math.ceil(Math.max(0,...descriptions.map(t=>t.length))*5.7+12)))}
   const rows=[...table.querySelectorAll('tr')].map(tr=>({cells:[...tr.cells],height:tr.classList.contains('channel-group')?24:tr.closest('thead')?29:tr.querySelector('.metric-cell')?39:tr.querySelector('.break-list')?Math.max(24,Math.max(0,...[...tr.querySelectorAll('.break-list')].map(list=>list.children.length))*18+6):26}));
   return{table,rows,widths,width:widths.reduce((a,b)=>a+b,0)};
  });
@@ -26,11 +28,12 @@ export async function exportDashboard(frame){
  let y=pad;
  const titles=['RESUMO OPERACIONAL','% QUEBRA POR CANAL','RESPONSABILIDADE DA QUEBRA','TOTAL DE QUEBRAS'];
  for(let index=0;index<model.length;index++){
-  const m=model[index];ctx.fillStyle=dark?'#303b49':'#ffffff';ctx.fillRect(pad,y,m.width,38);text(titles[index],pad+5,y,m.width-10,38,dark?'#fff':'#af272f',12,true,'left');y+=44;
+  const m=model[index];ctx.fillStyle=dark?'#303b49':'#ffffff';ctx.fillRect(pad,y,m.width,38);text(titles[index],pad+5,y,m.width-10,38,dark?'#fff':'#af272f',12,true,'left');if(index===0)text('ATUALIZAÇÃO: '+updated,pad+5,y,m.width-10,38,dark?'#fff':'#af272f',11,true,'right');y+=44;
   for(const row of m.rows){let x=pad;let col=0;for(const td of row.cells){const span=Math.max(1,td.colSpan||1);const w=m.widths.slice(col,col+span).reduce((a,b)=>a+b,0);const fallback=dark?'#27313e':'#fff';const fill=bg(td,fallback);cell(x,y,w,row.height,fill);
     const computed=win.getComputedStyle(td);const foreground=td.classList.contains('good')||td.classList.contains('warn')||td.classList.contains('bad')?'#171717':computed.color;
     const metric=td.querySelector('.metric-cell');const list=td.querySelectorAll('.break-item');
     if(metric){const values=[...metric.children].map(el=>el.textContent);for(let k=0;k<values.length;k++){const qx=x+(k%2)*w/2,qy=y+Math.floor(k/2)*row.height/2;text(values[k],qx,qy,w/2,row.height/2,values[k].trim()==='0'||values[k].trim()==='0%'?'#929ca7':foreground,8,true)}}
+    else if(td.classList.contains('break-descriptions')){const descriptions=[...td.querySelectorAll('.break-description')];descriptions.forEach((el,k)=>{const ly=y+k*17;if(ly+17>y+row.height)return;text(el.textContent,x+2,ly,w-4,17,foreground,9,false,'left')})}
     else if(list.length){list.forEach((el,k)=>{const ly=y+k*17;if(ly+17>y+row.height)return;ctx.fillStyle=bg(el,fill);ctx.fillRect(x+1,ly+1,w-2,16);text(el.textContent,x+1,ly,w-2,17,'#171717',9,false,'center')})}
     else text(td.textContent,x,y,w,row.height,foreground,td.closest('thead')?9:10,td.closest('thead')!==null||col===0,col===0?'left':'center');
     x+=w;col+=span;
