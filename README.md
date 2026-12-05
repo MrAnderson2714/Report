@@ -187,3 +187,11 @@ O KPI lê `data/publication.json` no GitHub Pages, inclusive após F5. O fronten
 - Ajustada a rotina de truncamento por largura medida para nao acumular reticencias nem cortar texto que caiba.
 - `index.html` e `js/dashboard-tools.js`: referencias atualizadas para v1.8.25, evitando cache do exportador anterior.
 - Homologacao visual em navegador real: PENDENTE.
+
+## v1.8.26 - legibilidade dos numeros no PNG (05/12/2026)
+- Origem: v1.8.25 completa.
+- `js/dashboard-export.js`: colunas numericas ampliadas de 43 para 76 unidades canvas em todas as quatro tabelas. Pares de metricas em `% QUEBRA POR CANAL` passam de 21,5 para 38 unidades cada.
+- Primeira coluna preservada em 160 unidades, com descricoes de quebra truncadas com `...` apenas quando necessario.
+- Alinhamento horizontal entre as quatro tabelas mantido.
+- `index.html` e `js/dashboard-tools.js`: referencias de cache atualizadas para v1.8.26.
+- Dados, calculos, filtros, Worker e autenticacao preservados. Teste visual de exportacao no navegador: NAO VALIDADO.
