@@ -1,3 +1,10 @@
+## v1.8.17 - correção de timestamp (05/12/2026)
+- Causa comprovada: `formatSourceDate` usava `Date.parse` sobre `File.lastModified` numérico (milissegundos), produzindo `NaN` e exibindo `Não informada`.
+- Criada `sourceTimestamp` para aceitar timestamps numéricos, ISO e epoch em string, rejeitando valores ausentes e inválidos.
+- Corrigida a apresentação na coluna `Modificação do arquivo` e a formatação do KPI quando há metadados disponíveis.
+- O KPI compartilhado **continua dependendo** de publicação efetiva de `data/publication.json` pelo Worker externo. Nenhum valor é inventado a partir de datas de OS.
+- Validação de publicação real, após F5 e em navegadores diferentes: NÃO TESTADA.
+
 
 ## v1.8.16 - metadados de origem do upload (05/12/2026)
 - Corrigida a associação da linha da prévia (`nome do Excel / aba`) com o arquivo selecionado (`nome do Excel`), que anteriormente exibia `Não informado`.

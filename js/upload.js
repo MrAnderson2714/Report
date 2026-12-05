@@ -22,7 +22,8 @@ function buildSourceMetadata(files){
 }
 
 const PUBLICATION_METADATA_PATH='data/publication.json';
-function formatSourceDate(value){const time=Date.parse(value);if(!Number.isFinite(time))return 'Não informada';const d=new Date(time),pad=n=>String(n).padStart(2,'0');return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}
+function sourceTimestamp(value){if(value===null||value===undefined||value==='')return NaN;const time=typeof value==='number'?value:typeof value==='string'&&/^\d{13}$/.test(value)?Number(value):Date.parse(value);return Number.isFinite(time)&&time>0&&time<=8640000000000000?time:NaN}
+function formatSourceDate(value){const time=sourceTimestamp(value);if(!Number.isFinite(time))return 'Não informada';const d=new Date(time),pad=n=>String(n).padStart(2,'0');return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}
 async function renderHistory(){
  const stamp=$('dataFreshnessValue');if(!stamp)return;
  // Preferir metadata compartilhada quando efetivamente publicada; fallback local por navegador.
@@ -32,7 +33,7 @@ async function renderHistory(){
  try{
   const response=await fetch(PUBLICATION_METADATA_PATH+'?t='+Date.now(),{cache:'no-store'});
   if(response.ok){const meta=await response.json();const source=meta.maxSourceModifiedAt||meta.maxDate;
-   if(source&&Number.isFinite(Date.parse(source)))shared={date:Date.parse(source),publishedAt:Date.parse(meta.publishedAt)||0};}
+   if(source&&Number.isFinite(sourceTimestamp(source)))shared={date:sourceTimestamp(source),publishedAt:Date.parse(meta.publishedAt)||0};}
  }catch{}
  const localDate=Number(local?.maxDate)||0;
  const localPublished=Date.parse(local?.publishedAt)||0;
