@@ -21,7 +21,7 @@ export async function exportDashboard(frame){
  const dark=doc.body.classList.contains('dark-theme');ctx.fillStyle=dark?'#15191f':'#eef1f4';ctx.fillRect(0,0,width,height);
  function text(t,x,y,w,h,color,size=10,bold=false,align='center'){
   ctx.fillStyle=color;ctx.font=`${bold?'700':'400'} ${size}px Arial`;ctx.textAlign=align;ctx.textBaseline='middle';
-  const max=Math.max(2,w-5);let str=String(t||'').trim();while(str.length>1&&ctx.measureText(str).width>max)str=str.slice(0,-2)+'…';ctx.fillText(str,align==='left'?x+5:x+w/2,y+h/2);
+  const max=Math.max(2,w-5);let str=String(t||'').trim();while(str.length>1&&ctx.measureText(str).width>max)str=str.slice(0,-2)+'…';ctx.fillText(str,align==='left'?x+5:align==='right'?x+w-5:x+w/2,y+h/2);
  }
  function bg(element,fallback){const c=win.getComputedStyle(element).backgroundColor;return c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent'?c:fallback}
  function cell(x,y,w,h,fill){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);ctx.strokeStyle=dark?'#5b6674':'#c5ccd4';ctx.lineWidth=.7;ctx.strokeRect(x+.35,y+.35,w-.7,h-.7)}

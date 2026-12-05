@@ -1,3 +1,12 @@
+## v1.8.24 - hotfix de cache e print (05/12/2026)
+- Causa comprovada: `index.html` da v1.8.23 ainda importava `js/dashboard-tools.js?v=1.8.14`, podendo manter o exportador antigo em cache.
+- `index.html`: referencia do modulo de ferramentas atualizada para v1.8.24.
+- `js/dashboard-tools.js`: dependencia `dashboard-export.js` versionada em v1.8.24.
+- `js/dashboard-export.js`: corrigido posicionamento de texto alinhado a direita, utilizado na data de atualizacao no cabecalho do PNG.
+- Mantidas as melhorias v1.8.23 de descricoes individuais e coluna dimensionada.
+- Base operacional, Worker, filtros e calculos inalterados.
+- Teste real no navegador de producao: NAO VALIDADO.
+
 ## v1.8.23 - exportacao PNG (05/12/2026)
 - Origem: ZIP integral v1.8.22 recebido do usuario.
 - `js/dashboard-export.js`: cabecalho RESUMO OPERACIONAL inclui `ATUALIZAÇÃO: DD/MM/YYYY HH:MM:SS`, lendo `dataFreshnessValue` do dashboard.
