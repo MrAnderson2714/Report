@@ -12,3 +12,6 @@ body.dark-theme{background:#15191f;color:#f2f4f7}body.dark-theme .app-header{bac
 
 /* v1.8.9 compact header actions */
 .actions .btn-header.icon-only{width:34px!important;min-width:34px!important;height:34px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;white-space:nowrap}.actions #login:disabled{opacity:1!important;cursor:default!important}.actions #login{white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+
+/* v1.8.11 compact date card */
+.app-header .data-freshness{width:max-content!important;min-width:0!important;max-width:max-content!important;flex:0 0 auto!important;padding:4px 9px!important;justify-self:start!important}.app-header .data-freshness strong{font-size:12px!important;white-space:nowrap!important}

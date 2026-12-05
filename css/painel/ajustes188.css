@@ -42,3 +42,19 @@ body.dark-theme #breakTable .break-item{color:#171717!important}
 body.dark-theme #summaryTable tbody tr.highlight-rota td,body.dark-theme #summaryTable tbody tr.highlight-rota td *{background:#bfbfbf!important;color:#171717!important}
 body.dark-theme #summaryTable tbody tr.highlight-finalizada td,body.dark-theme #summaryTable tbody tr.highlight-finalizada td *{background:#ffc000!important;color:#171717!important}
 body.dark-theme #summaryTable tbody tr.highlight-liberada td,body.dark-theme #summaryTable tbody tr.highlight-liberada td *{background:#da291c!important;color:#fff!important}
+
+/* v1.8.11 - definitive palette: do not recolor child backgrounds */
+body.dark-theme .matrix tbody td:not(.good):not(.warn):not(.bad):not(.technical):not(.commercial):not(.other){color:#fff!important}
+body.dark-theme .matrix tbody td:not(.good):not(.warn):not(.bad):not(.technical):not(.commercial):not(.other) span{color:inherit!important}
+body.dark-theme .matrix tbody td.good,body.dark-theme .matrix tbody td.warn,body.dark-theme .matrix tbody td.bad,body.dark-theme .matrix tbody td.good *,body.dark-theme .matrix tbody td.warn *,body.dark-theme .matrix tbody td.bad *{color:#171717!important}
+body.dark-theme #responsibilityTable tbody td,body.dark-theme #responsibilityTable tbody td *{color:#fff!important}
+body.dark-theme #breakTable tbody .break-item{color:#171717!important}
+body.dark-theme #breakTable tbody .break-descriptions,body.dark-theme #breakTable tbody .break-description{color:#fff!important}
+/* Full row priority, including UF and TOTAL, in BOTH themes. */
+body #summaryTable tbody tr.highlight-rota td,body.dark-theme #summaryTable tbody tr.highlight-rota td{background:#bfbfbf!important;color:#171717!important}
+body #summaryTable tbody tr.highlight-finalizada td,body.dark-theme #summaryTable tbody tr.highlight-finalizada td{background:#ffc000!important;color:#171717!important}
+body #summaryTable tbody tr.highlight-liberada td,body.dark-theme #summaryTable tbody tr.highlight-liberada td{background:#da291c!important;color:#fff!important}
+body #summaryTable tbody tr.highlight-rota td *,body.dark-theme #summaryTable tbody tr.highlight-rota td *,body #summaryTable tbody tr.highlight-finalizada td *,body.dark-theme #summaryTable tbody tr.highlight-finalizada td *{color:#171717!important}
+body #summaryTable tbody tr.highlight-liberada td *,body.dark-theme #summaryTable tbody tr.highlight-liberada td *{color:#fff!important}
+body:not(.dark-theme) #summaryTable tbody tr.summary-normal:nth-child(odd) td.uf{background:#fff!important;color:#2d291c!important}
+body:not(.dark-theme) #summaryTable tbody tr.summary-normal:nth-child(even) td.uf{background:#e5e5e5!important;color:#2d291c!important}

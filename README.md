@@ -90,3 +90,7 @@ Correcoes visuais no Resumo Operacional e compactacao dos botoes de exportacao e
 
 ## v1.8.10
 A data/hora de atualizacao no cabecalho corresponde ao maior `File.lastModified` dos Excel selecionados/publicados, registrada em metadados locais do navegador. A Etapa 2 mostra a modificacao de cada arquivo. Publicacoes anteriores sem esse metadado exibem "Nao informada" ate nova selecao/publicacao. As cores da Tabela 1 sao identicas nos dois temas.
+
+
+## v1.8.11
+O tema escuro utiliza texto branco em fundos escuros e texto preto nas cores condicionais. Os destaques ROTA, FINALIZADA e LIBERADA permanecem nos dois temas. O cartao DATA ATUALIZACAO mostra o maior horario de modificacao dos Excel com segundos.

@@ -1,3 +1,9 @@
+### v1.8.11
+- Corrigida prioridade de cores das celulas e valores nos dois temas.
+- Destaques de ROTA, FINALIZADA e LIBERADA aplicados em todas as colunas.
+- DATA ATUALIZACAO compacta e com segundos (DD/MM/AAAA HH:mm:ss).
+- Pasta data e regras de negocio preservadas.
+
 ### v1.8.10
 - Destaques de toda a linha ROTA/FINALIZADA/LIBERADA em modo claro e escuro.
 - Contraste da responsabilidade (branco), codigos de quebra e tecnico % quebra (preto).
