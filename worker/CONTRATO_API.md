@@ -35,3 +35,12 @@ O frontend aceita `POST /publish` com HTTP 2xx e JSON contendo `commit` string n
 ## v1.8.15 - requisito para DATA ATUALIZAÇÃO compartilhada
 
 O Worker deve validar `publicationMetadata` enviado em `POST /publish`: `maxSourceModifiedAt` deve ser o máximo das datas ISO válidas em `files[].sourceModifiedAt`, nomes de arquivos e usuário devem ser validados; rejeitar datas ausentes/inválidas. Depois de autorizar e validar o payload, atualizar `data/base.json` e `data/publication.json` no mesmo commit (Git Trees API). Gravar JSON `{ "schemaVersion": 1, "maxSourceModifiedAt": "<ISO>", "files": [{"name":"<arquivo>","sourceModifiedAt":"<ISO>"}], "publishedBy":"<login>", "publishedAt":"<ISO do servidor>" }`. Retornar `{ "commit":"<SHA>", "metadataPublished":true }` apenas após commit atômico confirmado. Não declarar metadataPublished true quando apenas base.json for atualizado. O dashboard consulta `data/publication.json` sem cache; para um navegador diferente do publicador, não há fallback compartilhado sem esse commit.
+
+## v1.8.19 - persistencia de DATA ATUALIZACAO (05/12/2026)
+- Diagnostico: `data/publication.json` ja existe, mas Worker de producao nao incluido no pacote; `localStorage` nao e fonte compartilhada.
+- `js/upload.js` exige `metadataPublished:true` para declarar publicacao completa; se base foi gravada isoladamente, orienta verificar commit antes de tentar novamente.
+- Adicionado `worker/publication-persistence.js`: funcao de validacao de metadados e commit atomico de `data/base.json` e `data/publication.json` pela Git Trees API, para integrar ao Worker OAuth existente.
+- **PENDENTE:** integrar a funcao no Worker de producao apos validacao de sessao, sem substituir o codigo de OAuth, e testar commit e leitura apos F5. Sem essa integracao a persistencia nao esta implementada em producao.
+- Dados operacionais originais preservados.
+
+No POST /publish autenticado: importar commitBaseAndPublication; chamar com token GitHub de servidor, owner, repo, branch, rows, metadata:body.publicationMetadata e login da sessao autenticada. Nao confiar em body.publishedBy. Responder resultado somente apos retorno da funcao.

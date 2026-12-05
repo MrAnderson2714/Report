@@ -1,3 +1,10 @@
+## v1.8.19 - persistencia de DATA ATUALIZACAO (05/12/2026)
+- Diagnostico: `data/publication.json` ja existe, mas Worker de producao nao incluido no pacote; `localStorage` nao e fonte compartilhada.
+- `js/upload.js` exige `metadataPublished:true` para declarar publicacao completa; se base foi gravada isoladamente, orienta verificar commit antes de tentar novamente.
+- Adicionado `worker/publication-persistence.js`: funcao de validacao de metadados e commit atomico de `data/base.json` e `data/publication.json` pela Git Trees API, para integrar ao Worker OAuth existente.
+- **PENDENTE:** integrar a funcao no Worker de producao apos validacao de sessao, sem substituir o codigo de OAuth, e testar commit e leitura apos F5. Sem essa integracao a persistencia nao esta implementada em producao.
+- Dados operacionais originais preservados.
+
 ## v1.8.18 - 05/12/2026 (origem: v1.8.17 real)
 - Removido o corte de 12 codigos (`slice(0,12)`) no ranking de TOTAL DE QUEBRAS, para todas as colunas.
 - Altura da tabela/listas de ofensores passa a acompanhar o conteudo, sem limite vertical artificial.
