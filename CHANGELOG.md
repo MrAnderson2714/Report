@@ -1,8 +1,13 @@
-### v1.8.11
-- Corrigida prioridade de cores das celulas e valores nos dois temas.
-- Destaques de ROTA, FINALIZADA e LIBERADA aplicados em todas as colunas.
-- DATA ATUALIZACAO compacta e com segundos (DD/MM/AAAA HH:mm:ss).
-- Pasta data e regras de negocio preservadas.
+# Histórico de alterações
+
+### v1.8.11 | 05/12/2026
+- Ajustada a precedência dos estilos do modo escuro: texto branco sobre fundo escuro e preto nas células de cores condicionais.
+- Aplicados os destaques de **ROTA** (`#BFBFBF`, preto), **FINALIZADA** (`#FFC000`, preto) e **LIBERADA + DESATRELADA** (`#DA291C`, branco) à linha inteira, inclusive Total, UF e SIGLA, nos dois temas.
+- Mantida a alternância das linhas operacionais comuns e a formatação condicional de % QUEBRA.
+- Reforçado o contraste dos percentuais de responsabilidade e dos códigos de quebra.
+- Compactado o cartão **DATA ATUALIZAÇÃO**; horário máximo de modificação dos Excel exibido em `DD/MM/AAAA HH:mm:ss`.
+- Preservados a pasta `data/`, os filtros e a fórmula homologada `% QUEBRA = QUEBRA / (FINALIZADA + QUEBRA)`.
+- Atualizados `README.md` e adicionada documentação do processo em `PROCESSO_COMPLETO.md` (revisão documental, sem alteração de código).
 
 ### v1.8.10
 - Destaques de toda a linha ROTA/FINALIZADA/LIBERADA em modo claro e escuro.
