@@ -61,3 +61,6 @@ Consulte o [CHANGELOG.md](CHANGELOG.md) para o histórico de versões.
 - Visão técnica expansível UN > login > código, com filtros de grupo, segmento, UF, cidade, UN, login e código.
 - Histórico de publicação apresentado quando disponível no armazenamento do navegador; não é histórico global do servidor.
 - `cidades.json.gz` conserva SIGLA.
+
+### Nota de publicação v1.8.1
+A base incluída foi reprocessada exclusivamente do Excel Nordeste disponível. Para publicar também Bahia/Sergipe, processe e consolide a respectiva origem antes de substituir o conjunto regional. O fluxo de novos uploads ainda deve ser homologado contra as regras de atribuição e quebra anterior.

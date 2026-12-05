@@ -1,3 +1,9 @@
+### v1.8.1
+- Base Nordeste reprocessada por atribuição, com ID de atividade real e tipo de OS vinculado.
+- Quebra anterior de imediata preservada, contagem consolidada.
+- Matriz de canais com bordas contínuas e valores centralizados.
+- Rodapé institucional com data/hora de Brasília.
+
 ### 1.7.0
 - Fórmulas revisadas, tabela de legenda, tooltips e colunas compactas.
 - Cores de responsabilidade e ranking técnico hierárquico.

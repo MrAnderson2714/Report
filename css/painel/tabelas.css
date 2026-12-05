@@ -2,3 +2,12 @@
 .channel-group td{height:24px!important;background:#4b4f55!important;color:#fff!important;font-weight:850!important;letter-spacing:.08em}.channel-gap td{height:9px!important;background:#fff!important;border:0!important}
 
 .matrix .row-label{min-width:150px;max-width:150px}.matrix .total-col{left:150px}.matrix th,.matrix td{min-width:46px}.metric-cell{width:46px;font-size:9px}.legend-table{border-collapse:collapse;font-size:9px;font-weight:700;color:#344054}.legend-table td{border:1px solid #d0d5dd;padding:3px 8px;text-align:center}.break-item.technical{background:#ffabab}.break-item.commercial{background:#fff59d}.break-item.other{background:#e5e5e5}
+
+/* v1.8.0: continuous channel matrix borders and centered results */
+.matrix{border-collapse:collapse!important;border-spacing:0!important}
+.matrix th,.matrix td{box-sizing:border-box;border:1px solid #c9ced5!important;vertical-align:middle!important}
+.matrix td:not(.row-label),.matrix th:not(.row-label){text-align:center!important}
+.matrix .metric-cell{margin:0 auto!important;gap:0!important;text-align:center!important}
+.matrix .metric-cell span{display:grid;place-items:center;text-align:center!important}
+.matrix .channel-group td{border:1px solid #c9ced5!important}
+.matrix .channel-gap td{height:0!important;padding:0!important;line-height:0!important;border-top:1px solid #c9ced5!important;border-bottom:1px solid #c9ced5!important}
