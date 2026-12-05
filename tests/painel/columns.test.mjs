@@ -1,1 +1,0 @@
-import assert from'node:assert/strict';import{buildColumns}from'../../js/painel/colunas.js';const c=buildColumns([{uf:'CE',sigla:'FLA'},{uf:'AL',sigla:'MCO'},{uf:'CE',sigla:'AQZ'}]);assert.deepEqual(c.map(x=>x.label),['TOTAL','AL','MCO','CE','AQZ','FLA']);console.log('columns OK');

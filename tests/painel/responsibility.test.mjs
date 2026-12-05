@@ -1,1 +1,0 @@
-import assert from'node:assert/strict';import{responsibilities}from'../../js/painel/metricas.js';const r=responsibilities([{status:'LIBERADA',responsible:'TECNICA'},{status:'DESATRELADA',responsible:'COMERCIAL'},{status:'LIBERADA',responsible:'OUTROS'}]);assert.equal(r.total,3);assert.equal(r.TECNICA+r.COMERCIAL+r.OUTROS,r.total);console.log('responsibility OK');

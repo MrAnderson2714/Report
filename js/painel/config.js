@@ -1,1 +1,0 @@
-export const VERSION='1.8.14';export const state={group:'',segment:'ND',uf:'',city:'',expanded:true};export const SEGMENTS={ND:r=>['1','51','516'].includes(r.type),PME:r=>['1','51','516'].includes(r.type)&&/PME/i.test(r.segmentation),BL:r=>['43','44'].includes(r.type),MIGRACAO:r=>r.type==='24'};

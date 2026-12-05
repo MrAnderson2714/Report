@@ -1,1 +1,0 @@
-import{metrics,responsibilities,breakRanking}from'../../js/painel/metricas.js';self.onmessage=e=>{const{id,rows}=e.data;try{self.postMessage({id,ok:true,result:{metrics:metrics(rows),responsibilities:responsibilities(rows),breaks:breakRanking(rows)}})}catch(error){self.postMessage({id,ok:false,error:error.message})}};
