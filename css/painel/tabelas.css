@@ -68,3 +68,8 @@ body.dark-theme .matrix.summary tbody tr.highlight-liberada td{color:#fff!import
 body.dark-theme .matrix.breaks tbody td{background:#27313e!important;color:#f3f6fa!important}
 body.dark-theme .matrix.compact tbody tr.channel-group td{background:#4b5056!important;color:#fff!important}
 body.dark-theme .matrix.summary tbody tr.highlight-rota td,body.dark-theme .matrix.summary tbody tr.highlight-finalizada td,body.dark-theme .matrix.summary tbody tr.highlight-liberada td{background:#27313e!important;color:#f3f6fa!important}
+
+/* v1.8.18: lista de ofensores sem limite vertical artificial. */
+.matrix.breaks td{height:auto;max-height:none;overflow:visible}
+.matrix.breaks .break-list{height:auto;max-height:none;overflow:visible}
+.matrix.breaks .break-item,.matrix.breaks .break-description{flex-shrink:0}

@@ -1,3 +1,10 @@
+## v1.8.18 - 05/12/2026 (origem: v1.8.17 real)
+- Removido o corte de 12 codigos (`slice(0,12)`) no ranking de TOTAL DE QUEBRAS, para todas as colunas.
+- Altura da tabela/listas de ofensores passa a acompanhar o conteudo, sem limite vertical artificial.
+- Mantidos filtros, ordenacao, cores, regras de negocio, dados e fluxo de upload/publicacao da v1.8.17.
+- Arquivos alterados: js/painel/tabela-quebras.js, css/painel/tabelas.css, index.html, painel.html, README.md, CHANGELOG.md, ATUALIZACAO_PROJETO.md.
+- Testes de navegador/GitHub Pages: nao homologados.
+
 ## v1.8.17 - correção de timestamp (05/12/2026)
 - Causa comprovada: `formatSourceDate` usava `Date.parse` sobre `File.lastModified` numérico (milissegundos), produzindo `NaN` e exibindo `Não informada`.
 - Criada `sourceTimestamp` para aceitar timestamps numéricos, ISO e epoch em string, rejeitando valores ausentes e inválidos.

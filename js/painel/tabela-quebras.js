@@ -3,7 +3,7 @@ import{headerHtml}from'./colunas.js';
 import{apply188,normalizeDescription,escapeHtml}from'./ajustes188.js';
 export function renderBreaks(el,rows,cols,segment){
  apply188();
- const data=cols.map(c=>breakRanking(rows.filter(c.test)).slice(0,12));
+ const data=cols.map(c=>breakRanking(rows.filter(c.test)));
  const first=data[0]||[];
  const labels=first.map(x=>normalizeDescription(x.description||`CODIGO ${x.code}`));
  const desc=`<div class="break-list">${labels.map(text=>`<span class="break-description" title="${escapeHtml(text)}">${escapeHtml(text)}</span>`).join('')}</div>`;
