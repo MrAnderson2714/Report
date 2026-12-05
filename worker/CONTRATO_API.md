@@ -23,3 +23,7 @@ Permitir apenas a origem configurada de GitHub Pages, `Access-Control-Allow-Cred
 
 ## Dados
 `data/base.json` fica PUBLICO em GitHub Pages e no repositorio publico. Revisar LGPD, logins, contratos e outros identificadores antes de publicar. Caso sensivel, usar repositorio privado e API autenticada para leitura em vez de Pages publico.
+
+## Extensão obrigatória v1.8.13: persistência da DATA ATUALIZAÇÃO
+
+O POST /publish recebe `publicationMetadata` com `schemaVersion`, `maxSourceModifiedAt` (ISO 8601), `files` (`name`, `sourceModifiedAt`) e `publishedBy`. O backend DEVE validar datas, nomes, sessão e autorização, gravar `data/base.json` e `data/publication.json` no mesmo commit Git (Git Trees API), usando o SHA atual da branch para impedir conflitos. Definir `publishedAt` no servidor após confirmação. Retornar `metadataPublished: true` SOMENTE se ambos os arquivos estiverem no commit confirmado. Caso contrário, responder erro, sem confirmar publicação. Não confiar em datas inventadas nem em metadados de cliente não validados. O frontend lê `data/publication.json` com `cache: no-store` a cada carregamento. O Worker atual é externo e precisa ser adaptado separadamente; este repositório não inclui seu código.

@@ -1,6 +1,6 @@
 # Report | Quebra de Agenda
 
-**Versão documentada:** 1.8.12  
+**Versão documentada:** 1.8.13  
 **Responsável pelo projeto:** MARCIO ANDERSON NUNES DE CASTRO  
 **Contato:** marcio.andersoncastro@claro.com.nr
 
@@ -79,3 +79,6 @@ Para descrição técnica detalhada, consulte [PROCESSO_COMPLETO.md](PROCESSO_CO
 ## Ajuste visual v1.8.12
 
 No Resumo Operacional, ROTA (#BFBFBF), FINALIZADA (#FFC000) e LIBERADA + DESATRELADA (#DA291C) mantêm a cor em todas as células, inclusive TOTAL, UF e SIGLA, em ambos os temas. As demais linhas operacionais mantêm alternância branco/cinza no tema claro, inclusive colunas de UF. A linha % QUEBRA mantém suas cores condicionais. Nenhuma regra de cálculo ou dado foi alterado.
+
+## Persistência do KPI DATA ATUALIZAÇÃO (v1.8.13)
+O KPI lê `data/publication.json` no GitHub Pages, inclusive após F5. O frontend envia datas originais de modificação dos Excel ao Worker no `POST /publish`; o Worker externo precisa ser adaptado para gravar `data/base.json` e `data/publication.json` no mesmo commit e retornar `metadataPublished: true`. Sem essa implementação, a publicação não será confirmada pelo frontend. Não usar localStorage como fonte compartilhada. O arquivo inicial contém data nula para evitar data fictícia.

@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+### v1.8.13 | 05/12/2026
+- Corrigido versionamento visível no index.html, footer e recursos para v1.8.13.
+- KPI DATA ATUALIZAÇÃO lê data/publication.json persistido no repositório, sem depender de localStorage.
+- POST /publish envia metadados de arquivos; sucesso exige confirmação metadataPublished do Worker.
+- Incluído contrato de atualização atômica do Worker, que precisa de implementação externa.
+- Datas históricas não foram inferidas: publicação.json inicia sem data até primeira publicação compatível.
+
 ### v1.8.12 | 05/12/2026
 - Corrigida a cor integral das linhas ROTA, FINALIZADA e LIBERADA + DESATRELADA, incluindo título, TOTAL, UF e SIGLA, nos temas claro e escuro.
 - Corrigida a alternância branco/cinza das linhas comuns, incluindo UF em CANCELADA, PENDENTE e % PRODUTIVIDADE.
