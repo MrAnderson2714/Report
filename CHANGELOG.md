@@ -1,3 +1,8 @@
+### v1.8.3
+- Zeros discretos, canais compactos com percentuais inteiros, cidades por nome.
+- Botões Exportar PNG e Modo escuro.
+- Base e cálculos preservados.
+
 ### v1.8.2
 - ND inclui PME; quebra = quebra/(finalizada+quebra).
 - Grade de canais sem margens; resultados centralizados horizontalmente, ranking alinhado ao topo.

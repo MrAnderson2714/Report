@@ -4,3 +4,6 @@
 
 /* v1.8.2: permanent owner footer */
 html,body{min-height:100%;}body{display:flex;flex-direction:column;min-height:100dvh;height:100dvh;overflow:hidden}.app-header{flex:0 0 auto}.dashboard-shell{flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow:hidden}.dashboard-shell iframe{height:100%!important}.owner-footer{flex:0 0 auto;position:relative;z-index:5;padding:5px 12px!important;line-height:1.35!important;font-size:10px!important;background:#f4f5f7!important;text-align:center!important}
+
+/* v1.8.3 */
+body.dark-theme{background:#15191f;color:#f2f4f7}body.dark-theme .app-header{background:#20252d}body.dark-theme .dashboard-shell{background:#15191f}body.dark-theme .owner-footer{background:#222831!important;color:#f2f4f7!important}body.dark-theme .btn-header{background:#353e49;color:#fff;border-color:#56616f}.actions{gap:6px;flex-wrap:wrap}

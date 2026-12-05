@@ -22,3 +22,6 @@
 .matrix.breaks td{vertical-align:top!important;text-align:center!important}
 .matrix.breaks .break-list{align-items:stretch!important;text-align:center!important;margin:0!important}
 .matrix.breaks .break-item{text-align:center!important}
+
+/* v1.8.3 */
+.muted-zero{color:#9ba3ae!important;font-weight:400!important}.matrix.compact th:not(.row-label),.matrix.compact td:not(.row-label){min-width:36px!important;width:36px!important;max-width:42px!important;padding:0!important}.matrix.compact .metric-cell{width:100%!important;min-width:0!important;margin:0!important;gap:0!important;font-size:8px!important}.matrix.compact .metric-cell span{padding:0!important;white-space:nowrap!important;min-width:0!important}.matrix.compact .row-label{min-width:136px!important;max-width:136px!important}.matrix.compact .total-col{left:136px!important}
