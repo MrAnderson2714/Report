@@ -1,3 +1,11 @@
+
+## v1.8.16 - metadados de origem do upload (05/12/2026)
+- Corrigida a associação da linha da prévia (`nome do Excel / aba`) com o arquivo selecionado (`nome do Excel`), que anteriormente exibia `Não informado`.
+- A coluna **Modificação do arquivo** agora usa `File.lastModified` e o formato `DD/MM/YYYY HH:MM:SS`, com segundos.
+- O maior timestamp de origem continua sendo enviado como `publicationMetadata.maxSourceModifiedAt` ao Worker.
+- **Pendente de homologação externa:** o Worker deve confirmar e persistir `data/publication.json` junto com `data/base.json` no GitHub para que o KPI seja compartilhado após F5 e em outros navegadores. O código do Worker de produção não está neste pacote.
+- Os indicadores, regras operacionais e a base de produção foram preservados.
+
 ## v1.8.15: correção da DATA ATUALIZAÇÃO
 
 - A data/hora de referência é o maior `File.lastModified` dos Excel efetivamente processados e publicados, com segundos (`DD/MM/YYYY HH:MM:SS`).
