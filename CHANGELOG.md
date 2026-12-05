@@ -1,3 +1,10 @@
+### v1.8.10
+- Destaques de toda a linha ROTA/FINALIZADA/LIBERADA em modo claro e escuro.
+- Contraste da responsabilidade (branco), codigos de quebra e tecnico % quebra (preto).
+- Data/hora de modificacao do Excel na Etapa 2 e maximo dos arquivos no cabecalho.
+- Remocao de lista de arquivos e identidade duplicada do cabecalho.
+- Dados e formulas preservados.
+
 ### v1.8.9
 - Corrige precedencia CSS das cores ROTA, FINALIZADA e LIBERADA + DESATRELADA.
 - Restaura alternancia branco/cinza nas demais linhas, inclusive UFs em EM CAMPO e PREVISAO.

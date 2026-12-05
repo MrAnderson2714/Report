@@ -86,3 +86,7 @@ Publique **todo o conteúdo** da pasta `Report-main/` na raiz do repositório, m
 
 ## v1.8.9
 Correcoes visuais no Resumo Operacional e compactacao dos botoes de exportacao e tema. O botao GitHub apresenta `Logado: nome` quando a sessao esta autenticada; sair continua disponivel. A pasta `data/` nao foi reprocessada.
+
+
+## v1.8.10
+A data/hora de atualizacao no cabecalho corresponde ao maior `File.lastModified` dos Excel selecionados/publicados, registrada em metadados locais do navegador. A Etapa 2 mostra a modificacao de cada arquivo. Publicacoes anteriores sem esse metadado exibem "Nao informada" ate nova selecao/publicacao. As cores da Tabela 1 sao identicas nos dois temas.
