@@ -82,3 +82,7 @@ Esta versão consolida a atualização incremental sobre o projeto completo, inc
 ### Publicação
 
 Publique **todo o conteúdo** da pasta `Report-main/` na raiz do repositório, mantendo os caminhos relativos. Em seguida, recarregue a página sem cache (`Ctrl + F5`). Para mudanças apenas de apresentação, não é necessário reenviar as planilhas Excel.
+
+
+## v1.8.9
+Correcoes visuais no Resumo Operacional e compactacao dos botoes de exportacao e tema. O botao GitHub apresenta `Logado: nome` quando a sessao esta autenticada; sair continua disponivel. A pasta `data/` nao foi reprocessada.

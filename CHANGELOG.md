@@ -1,3 +1,9 @@
+### v1.8.9
+- Corrige precedencia CSS das cores ROTA, FINALIZADA e LIBERADA + DESATRELADA.
+- Restaura alternancia branco/cinza nas demais linhas, inclusive UFs em EM CAMPO e PREVISAO.
+- Compacta botoes de PNG e tema, mostra nome do GitHub autenticado e renomeia DATA ATUALIZACAO.
+- Dados e regras de calculo preservados.
+
 ### v1.8.8 (consolidação completa)
 - Integração da atualização incremental 1.8.8 ao projeto completo do GitHub.
 - Resumo Operacional: restauração das cores ROTA (#BFBFBF), FINALIZADA (#FFC000) e LIBERADA + DESATRELADA (#DA291C).

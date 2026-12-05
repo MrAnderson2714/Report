@@ -15,3 +15,16 @@ body.dark-theme .matrix.breaks .break-descriptions,body.dark-theme .matrix.break
 body.dark-theme .matrix.compact tbody tr.channel-group td{background:#4b4f55!important;color:#fff!important}
 body.dark-theme .matrix.summary tbody tr.highlight-rota td,body.dark-theme .matrix.summary tbody tr.highlight-finalizada td{color:#171717!important}
 body.dark-theme .matrix.summary tbody tr.highlight-liberada td{color:#fff!important}
+
+/* v1.8.9: definitive summary row palette, overrides legacy v1.8.7 rules */
+.matrix.summary tbody tr.highlight-rota td,.matrix.summary tbody tr.highlight-rota td.row-label,body.dark-theme .matrix.summary tbody tr.highlight-rota td{background:#bfbfbf!important;color:#171717!important}
+.matrix.summary tbody tr.highlight-finalizada td,.matrix.summary tbody tr.highlight-finalizada td.row-label,body.dark-theme .matrix.summary tbody tr.highlight-finalizada td{background:#ffc000!important;color:#171717!important}
+.matrix.summary tbody tr.highlight-liberada td,.matrix.summary tbody tr.highlight-liberada td.row-label,body.dark-theme .matrix.summary tbody tr.highlight-liberada td{background:#da291c!important;color:#fff!important}
+.matrix.summary tbody tr.highlight-rota td *, .matrix.summary tbody tr.highlight-finalizada td *{color:#171717!important}
+.matrix.summary tbody tr.highlight-liberada td *{color:#fff!important}
+.matrix.summary tbody tr:not(.highlight-rota):not(.highlight-finalizada):not(.highlight-liberada):not(.break-row):nth-child(odd) td{background:#fff!important;color:#2d291c!important}
+.matrix.summary tbody tr:not(.highlight-rota):not(.highlight-finalizada):not(.highlight-liberada):not(.break-row):nth-child(even) td{background:#e5e5e5!important;color:#2d291c!important}
+.matrix.summary tbody tr:not(.highlight-rota):not(.highlight-finalizada):not(.highlight-liberada):not(.break-row) td.uf{background:inherit!important}
+.matrix.summary tbody tr.summary-normal:nth-child(odd) td,.matrix.summary tbody tr.summary-normal:nth-child(odd) td.uf{background:#fff!important;color:#2d291c!important}
+.matrix.summary tbody tr.summary-normal:nth-child(even) td,.matrix.summary tbody tr.summary-normal:nth-child(even) td.uf{background:#e5e5e5!important;color:#2d291c!important}
+body.dark-theme .matrix.summary tbody tr.summary-normal td,body.dark-theme .matrix.summary tbody tr.summary-normal td.uf{background:#27313e!important;color:#f3f6fa!important}
