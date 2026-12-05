@@ -44,3 +44,11 @@ O Worker deve validar `publicationMetadata` enviado em `POST /publish`: `maxSour
 - Dados operacionais originais preservados.
 
 No POST /publish autenticado: importar commitBaseAndPublication; chamar com token GitHub de servidor, owner, repo, branch, rows, metadata:body.publicationMetadata e login da sessao autenticada. Nao confiar em body.publishedBy. Responder resultado somente apos retorno da funcao.
+
+## v1.8.20 - Worker integrado para persistencia atomica (05/12/2026)
+- Origem: pacote v1.8.19 recebido, mais codigo real do Cloudflare Worker fornecido na conversa.
+- `worker/worker.js`: preservados endpoints OAuth, sessao Bearer, KV e verificacao de escrita. `POST /publish` agora valida `publicationMetadata` e cria commit atomico para `data/base.json` e `data/publication.json` usando Git Trees API.
+- `metadataPublished:true` so e retornado depois de atualizar a referencia da branch com sucesso.
+- Nao alterar `data/publication.json` manualmente no pacote, pois a data deve ser gerada pelo upload real.
+- O Worker deve ser publicado separadamente no Cloudflare; publicar apenas o ZIP no GitHub nao atualiza o Worker.
+- Teste real de OAuth e publicacao no GitHub: NAO EXECUTADO.

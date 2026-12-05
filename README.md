@@ -1,3 +1,11 @@
+## v1.8.20 - Worker integrado para persistencia atomica (05/12/2026)
+- Origem: pacote v1.8.19 recebido, mais codigo real do Cloudflare Worker fornecido na conversa.
+- `worker/worker.js`: preservados endpoints OAuth, sessao Bearer, KV e verificacao de escrita. `POST /publish` agora valida `publicationMetadata` e cria commit atomico para `data/base.json` e `data/publication.json` usando Git Trees API.
+- `metadataPublished:true` so e retornado depois de atualizar a referencia da branch com sucesso.
+- Nao alterar `data/publication.json` manualmente no pacote, pois a data deve ser gerada pelo upload real.
+- O Worker deve ser publicado separadamente no Cloudflare; publicar apenas o ZIP no GitHub nao atualiza o Worker.
+- Teste real de OAuth e publicacao no GitHub: NAO EXECUTADO.
+
 ## v1.8.19 - persistencia de DATA ATUALIZACAO (05/12/2026)
 - Diagnostico: `data/publication.json` ja existe, mas Worker de producao nao incluido no pacote; `localStorage` nao e fonte compartilhada.
 - `js/upload.js` exige `metadataPublished:true` para declarar publicacao completa; se base foi gravada isoladamente, orienta verificar commit antes de tentar novamente.
