@@ -1,3 +1,11 @@
+## v1.8.22 - sincronizacao de publicacao e carregamento (05/12/2026)
+- Apos confirmar o commit, o upload aguarda `data/base.json` refletir exatamente os registros publicados e `data/publication.json` refletir a data maxima.
+- Busca sem cache com parametro exclusivo por requisicao; verifica disponibilidade por ate 90 segundos sem mostrar tabelas antigas como novas.
+- Recarrega iframe com token exclusivo e aguarda sinal `report-data-ready` apos `loadAll`, normalizacao, deduplicacao e renderizacao. Em erro, mantem modal aberto e informa a pendencia.
+- Botao Fechar e voltar ao painel executa sincronizacao pendente; nao libera painel desatualizado.
+- Nenhuma alteracao nas regras de negocio, nos JSON operacionais ou no Worker.
+- Pendente homologacao real de propagacao GitHub Pages e navegadores.
+
 ## v1.8.21 - KPI DATA ATUALIZACAO apos F5 (05/12/2026)
 - Corrigido `js/upload.js`: `renderHistory()` agora e executado na inicializacao, depois de `session()` e `published()`. Antes era chamado somente apos publicar.
 - `data/publication.json` passa a ter prioridade sobre `localStorage`, evitando dados locais desatualizados sobreporem a publicacao oficial.
