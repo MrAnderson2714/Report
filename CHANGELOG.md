@@ -1,3 +1,9 @@
+### v1.8.7
+- Remove fundos especiais da tabela 1.
+- Restaura LOCAIS/REMOTOS e mantem bordas continuas em TOTAL/UF.
+- Remove fundos escuros vazios da tabela 4.
+- Inclui correcoes do hotfix de escopo de colunas.
+
 ### v1.8.6
 - Data maxima dos registros e data de modificacao dos arquivos exibidas separadamente.
 - Destaque ROTA, FINALIZADA e LIBERADA; linha de imediatadas removida da exibicao.

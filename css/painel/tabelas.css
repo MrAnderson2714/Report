@@ -54,3 +54,17 @@ body.dark-theme .matrix td .muted-zero{color:#59636d!important}
 body.dark-theme .matrix th.total-col,body.dark-theme .matrix td.total-col,body.dark-theme .matrix th.uf,body.dark-theme .matrix td.uf{border-left-color:#e5e5e5!important;border-right-color:#e5e5e5!important}
 body.dark-theme .matrix.summary tbody tr.highlight-rota td,body.dark-theme .matrix.summary tbody tr.highlight-finalizada td{color:#171717!important}
 body.dark-theme .matrix.summary tbody tr.highlight-liberada td{color:#fff!important}
+
+/* v1.8.7: presentation-only fixes */
+.matrix.summary tbody tr.highlight-rota td,.matrix.summary tbody tr.highlight-finalizada td,.matrix.summary tbody tr.highlight-liberada td{background:unset!important;color:inherit!important}
+.matrix.summary tbody tr.highlight-rota td span,.matrix.summary tbody tr.highlight-finalizada td span,.matrix.summary tbody tr.highlight-liberada td span{color:inherit!important}
+.matrix.summary tbody tr.highlight-rota:nth-child(odd) td,.matrix.summary tbody tr.highlight-finalizada:nth-child(odd) td,.matrix.summary tbody tr.highlight-liberada:nth-child(odd) td{background:#fff!important;color:#2d291c!important}
+.matrix.summary tbody tr.highlight-rota:nth-child(even) td,.matrix.summary tbody tr.highlight-finalizada:nth-child(even) td,.matrix.summary tbody tr.highlight-liberada:nth-child(even) td{background:#e5e5e5!important;color:#2d291c!important}
+.matrix.compact tbody tr.channel-group td{background:#4b5056!important;color:#fff!important;font-weight:700!important;font-style:italic!important;border-top:1px solid #c9ced5!important;border-bottom:1px solid #c9ced5!important}
+.matrix.compact tbody tr.channel-group td.row-label{background:#4b5056!important;color:#fff!important}
+.matrix.compact tbody tr.channel-group td.total-col,.matrix.compact tbody tr.channel-group td.uf{border-left:2px solid #171717!important;border-right:2px solid #171717!important}
+.matrix.breaks tbody td{background:#fff!important;color:#2d291c!important}
+.matrix.breaks tbody td .break-list{background:transparent!important}
+body.dark-theme .matrix.breaks tbody td{background:#27313e!important;color:#f3f6fa!important}
+body.dark-theme .matrix.compact tbody tr.channel-group td{background:#4b5056!important;color:#fff!important}
+body.dark-theme .matrix.summary tbody tr.highlight-rota td,body.dark-theme .matrix.summary tbody tr.highlight-finalizada td,body.dark-theme .matrix.summary tbody tr.highlight-liberada td{background:#27313e!important;color:#f3f6fa!important}
