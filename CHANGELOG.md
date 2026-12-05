@@ -1,3 +1,8 @@
+### v1.8.2
+- ND inclui PME; quebra = quebra/(finalizada+quebra).
+- Grade de canais sem margens; resultados centralizados horizontalmente, ranking alinhado ao topo.
+- Rodape institucional visivel com relogio de Brasilia.
+
 ### v1.8.1
 - Base Nordeste reprocessada por atribuição, com ID de atividade real e tipo de OS vinculado.
 - Quebra anterior de imediata preservada, contagem consolidada.

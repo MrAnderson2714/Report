@@ -11,3 +11,14 @@
 .matrix .metric-cell span{display:grid;place-items:center;text-align:center!important}
 .matrix .channel-group td{border:1px solid #c9ced5!important}
 .matrix .channel-gap td{height:0!important;padding:0!important;line-height:0!important;border-top:1px solid #c9ced5!important;border-bottom:1px solid #c9ced5!important}
+
+/* v1.8.2: occupy the entire channel cell, no inner gutters */
+.matrix.compact{border-collapse:collapse!important;border-spacing:0!important}
+.matrix.compact td{padding:0!important;vertical-align:top!important}
+.matrix.compact td .metric-cell{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;width:100%!important;min-width:0!important;height:100%!important;min-height:38px!important;margin:0!important;padding:0!important;gap:0!important;box-sizing:border-box!important}
+.matrix.compact .metric-cell span{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;text-align:center!important;padding:0!important}
+.matrix.compact td.row-label{padding:4px 7px!important;text-align:left!important}
+.matrix td:not(.row-label){text-align:center!important}
+.matrix.breaks td{vertical-align:top!important;text-align:center!important}
+.matrix.breaks .break-list{align-items:stretch!important;text-align:center!important;margin:0!important}
+.matrix.breaks .break-item{text-align:center!important}
