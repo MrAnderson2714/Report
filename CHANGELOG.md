@@ -1,3 +1,8 @@
+### v1.8.4
+- Larguras unificadas entre as quatro tabelas e titulos alinhados.
+- Contraste melhorado no modo escuro.
+- Exportacao PNG via desenho direto no Canvas, sem foreignObject ou recursos externos.
+
 ### v1.8.3
 - Zeros discretos, canais compactos com percentuais inteiros, cidades por nome.
 - Botões Exportar PNG e Modo escuro.
