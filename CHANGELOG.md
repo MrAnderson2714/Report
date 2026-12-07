@@ -1,3 +1,12 @@
+## v1.8.30 - KPI independente e campo unico de data (07/12/2026)
+- `js/publication-kpi.js`: modulo independente de login/OAuth; busca `data/publication.json` diretamente, sem localStorage e sem fallback remoto. Exibe erro observavel se a leitura falhar.
+- `worker/worker.js`: novas publicacoes gravam `dataAtualizacao` no formato `DD/MM/YYYY HH:MM:SS`, calculado da maior data ISO no fuso America/Sao_Paulo. Preserva campos de auditoria.
+- `data/publication.json`: campo `dataAtualizacao` acrescentado com base no ISO existente; demais valores preservados.
+- `js/upload.js`: nao disputa mais a renderizacao do KPI; apos publicacao emite evento de atualizacao.
+- `index.html`: importa o modulo publico e exibe v1.8.30 no cabecalho/rodape.
+- Worker precisa ser publicado no Cloudflare para gravar o novo campo em publicacoes futuras; o JSON atual ja possui o campo para leitura.
+- Teste real no GitHub Pages e Cloudflare: nao validado.
+
 ## v1.8.29 - timeout na leitura publica de DATA ATUALIZACAO (07/12/2026)
 - Corrigido bloqueio do KPI em "Consultando atualização..." quando `fetch` permanecia pendente sem timeout.
 - `renderHistory()` agora inicia independentemente de `session()` e `published()`; o painel publico nao depende do OAuth.

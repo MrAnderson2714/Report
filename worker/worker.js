@@ -22,7 +22,8 @@ function validateMetadata(meta,login){
  if(!meta||meta.schemaVersion!==1||!Array.isArray(meta.files)||meta.files.length<1||meta.files.length>100)bad('Metadados dos Excel ausentes');
  const files=meta.files.map(f=>{if(typeof f?.name!=='string'||f.name.length>255||!/^Atividades.*\.xlsx?$/i.test(f.name))bad('Nome de Excel invalido');if(typeof f.sourceModifiedAt!=='string')bad('Data de origem ausente');const t=Date.parse(f.sourceModifiedAt);if(!Number.isFinite(t)||t<=0||new Date(t).toISOString()!==f.sourceModifiedAt)bad('Data de origem invalida');return {name:f.name,sourceModifiedAt:f.sourceModifiedAt};});
  const max=new Date(Math.max(...files.map(f=>Date.parse(f.sourceModifiedAt)))).toISOString();if(meta.maxSourceModifiedAt!==max)bad('Data maxima nao corresponde aos arquivos');
- return {schemaVersion:1,maxSourceModifiedAt:max,files,publishedBy:login,publishedAt:new Date().toISOString()};
+ const dataAtualizacao=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(max)).replace(',','');
+ return {schemaVersion:1,maxSourceModifiedAt:max,dataAtualizacao,files,publishedBy:login,publishedAt:new Date().toISOString()};
 }
 function gitError(response,message){throw Object.assign(new Error(message),{status:response.status===409||response.status===422?409:502});}
 async function publishTogether(env,token,rows,metadata,login){
