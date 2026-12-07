@@ -1,3 +1,11 @@
+## v1.8.29 - timeout na leitura publica de DATA ATUALIZACAO (07/12/2026)
+- Corrigido bloqueio do KPI em "Consultando atualização..." quando `fetch` permanecia pendente sem timeout.
+- `renderHistory()` agora inicia independentemente de `session()` e `published()`; o painel publico nao depende do OAuth.
+- Cada origem publica (`data/publication.json` e GitHub Raw) possui timeout de 3,5 s com AbortController; erros finalizam em "Não informada", com diagnostico no console e tooltip.
+- Sem `localStorage` como fonte de dados oficial; data real vem exclusivamente de `publication.json` publico.
+- Cabecalho, rodape e cache do `upload.js` atualizados para v1.8.29.
+- Worker, calculos, JSON, tabelas e PNG preservados. Teste de rede real em GitHub Pages: NAO VALIDADO.
+
 ## v1.8.28 - sincronizacao da identificacao da versao (07/12/2026)
 - `index.html`: cabecalho e rodape identificados como `v1.8.28`; corrigida a referencia residual `v1.8.14` no rodape.
 - `README.md` e `CHANGELOG.md`: registrada a identificacao consistente da versao e preservada a correcao anterior de leitura publica de `publication.json`.

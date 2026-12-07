@@ -20,7 +20,7 @@ $('download').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(
 // Uma resposta HTTP 2xx so e suficiente se houver confirmacao explicita do commit.
 if(!b.commit||typeof b.commit!=='string')throw Error('Worker nao confirmou o commit de base.json. Verifique o historico no GitHub antes de tentar novamente.');
 const sharedMetadata=b.metadataPublished===true;if(!sharedMetadata)throw Error('A base pode ter sido publicada, mas o Worker não confirmou data/publication.json. Não repita a publicação antes de verificar o commit no GitHub.');
-status(`Base e metadados confirmados pelo Worker. Commit: ${b.commit}.`);localStorage.setItem('report_publication_meta',JSON.stringify({files:(processedSourceMetadata?.files||[]).map(x=>({name:x.name,sourceModified:Date.parse(x.sourceModifiedAt)})),by:user?.login||null,publishedAt:new Date().toISOString(),maxDate:processedSourceMetadata?.maxSourceModifiedAt?Date.parse(processedSourceMetadata.maxSourceModifiedAt):null}));pendingSync={rows:prepared.rows,metadata:processedSourceMetadata};await syncPublishedDashboard()}catch(e){status('Publicação não concluída: '+e.message,true)}finally{busy=false;$('publish').disabled=!user}};await session();await published();await renderHistory();
+status(`Base e metadados confirmados pelo Worker. Commit: ${b.commit}.`);localStorage.setItem('report_publication_meta',JSON.stringify({files:(processedSourceMetadata?.files||[]).map(x=>({name:x.name,sourceModified:Date.parse(x.sourceModifiedAt)})),by:user?.login||null,publishedAt:new Date().toISOString(),maxDate:processedSourceMetadata?.maxSourceModifiedAt?Date.parse(processedSourceMetadata.maxSourceModifiedAt):null}));pendingSync={rows:prepared.rows,metadata:processedSourceMetadata};await syncPublishedDashboard()}catch(e){status('Publicação não concluída: '+e.message,true)}finally{busy=false;$('publish').disabled=!user}};void renderHistory();await session();await published();
 
 function buildSourceMetadata(files){
  const items=[...files].map(f=>({name:f.name,sourceModifiedAt:Number.isFinite(Number(f.lastModified))&&Number(f.lastModified)>0?new Date(Number(f.lastModified)).toISOString():null}));
@@ -33,16 +33,16 @@ function sourceTimestamp(value){if(value===null||value===undefined||value==='')r
 function formatSourceDate(value){const time=sourceTimestamp(value);if(!Number.isFinite(time))return 'Não informada';const d=new Date(time),pad=n=>String(n).padStart(2,'0');return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}
 async function renderHistory(){
  const stamp=$('dataFreshnessValue');if(!stamp)return;
- stamp.textContent='Consultando atualização...';
+ stamp.textContent='Não informada';
  // O JSON publicado e a fonte oficial para todos os visitantes, com ou sem login.
  const urls=[new URL(PUBLICATION_METADATA_PATH,document.baseURI).href,
   'https://raw.githubusercontent.com/MrAnderson2714/Report/main/data/publication.json'];
  let lastError='';
  for(const path of urls){
-  for(let attempt=0;attempt<3;attempt++){
+  for(let attempt=0;attempt<1;attempt++){
    try{
     const url=new URL(path);url.searchParams.set('fresh',Date.now()+'-'+attempt);
-    const response=await fetch(url.href,{cache:'no-store'});
+    const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),3500);let response;try{response=await fetch(url.href,{cache:'no-store',signal:controller.signal});}finally{clearTimeout(timer)}
     if(!response.ok)throw Error('HTTP '+response.status);
     const meta=await response.json();
     const source=meta?.maxSourceModifiedAt??meta?.maxDate;
