@@ -1,3 +1,9 @@
+## v1.8.28 - sincronizacao da identificacao da versao (07/12/2026)
+- `index.html`: cabecalho e rodape identificados como `v1.8.28`; corrigida a referencia residual `v1.8.14` no rodape.
+- `README.md` e `CHANGELOG.md`: registrada a identificacao consistente da versao e preservada a correcao anterior de leitura publica de `publication.json`.
+- Sem alteracoes nas regras operacionais, autenticacao, dados, scripts, CSS ou Worker.
+- Homologacao no GitHub Pages: pendente.
+
 ## v1.8.24 - hotfix de cache e print (05/12/2026)
 - Causa comprovada: `index.html` da v1.8.23 ainda importava `js/dashboard-tools.js?v=1.8.14`, podendo manter o exportador antigo em cache.
 - `index.html`: referencia do modulo de ferramentas atualizada para v1.8.24.
@@ -202,3 +208,12 @@ O KPI lê `data/publication.json` no GitHub Pages, inclusive após F5. O fronten
 - `index.html`: versao e cache do upload atualizados.
 - Worker OAuth, bases, filtros, metricas e layout do painel nao alterados.
 - Teste real com GitHub OAuth: nao validado.
+
+## v1.8.28 - leitura pública do KPI DATA ATUALIZAÇÃO (07/12/2026)
+- Origem: Report-main (2).txt, v1.8.27, contendo publication.json preenchido.
+- `js/upload.js`: leitura pública de `data/publication.json` sem autenticação; três tentativas com cache desabilitado, seguidas de fallback ao arquivo público no GitHub Raw.
+- Eliminado o uso de `localStorage` como fonte visual do KPI, para não mascarar erros em janelas autenticadas e anônimas.
+- Mensagem de erro registrada no console e no título do KPI quando ambas as origens falham; não inventa data.
+- `index.html`: v1.8.28 e cache do módulo atualizado.
+- Worker, JSON operacionais, regras de negócio, filtros, exportação PNG e acesso ao upload preservados.
+- Leitura remota em GitHub Pages e janela anônima: PENDENTE DE HOMOLOGAÇÃO.

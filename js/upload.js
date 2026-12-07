@@ -33,18 +33,29 @@ function sourceTimestamp(value){if(value===null||value===undefined||value==='')r
 function formatSourceDate(value){const time=sourceTimestamp(value);if(!Number.isFinite(time))return 'Não informada';const d=new Date(time),pad=n=>String(n).padStart(2,'0');return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}
 async function renderHistory(){
  const stamp=$('dataFreshnessValue');if(!stamp)return;
- // Preferir metadata compartilhada quando efetivamente publicada; fallback local por navegador.
- let local=null;
- try{local=JSON.parse(localStorage.getItem('report_publication_meta')||'null')}catch{}
- let shared=null;
- try{
-  const response=await fetch(PUBLICATION_METADATA_PATH+'?t='+Date.now(),{cache:'no-store'});
-  if(response.ok){const meta=await response.json();const source=meta.maxSourceModifiedAt||meta.maxDate;
-   if(source&&Number.isFinite(sourceTimestamp(source)))shared={date:sourceTimestamp(source),publishedAt:Date.parse(meta.publishedAt)||0};}
- }catch{}
- const localDate=Number(local?.maxDate)||0;
-  // O JSON compartilhado e a fonte oficial; o armazenamento local e apenas fallback.
- const chosen=shared?shared.date:localDate;
- stamp.textContent=chosen?formatSourceDate(chosen):'Não informada';
- stamp.title=shared&&chosen===shared.date?'Metadados compartilhados do repositório':localDate?'Data armazenada neste navegador; não compartilhada entre usuários':'Sem data de origem publicada';
+ stamp.textContent='Consultando atualização...';
+ // O JSON publicado e a fonte oficial para todos os visitantes, com ou sem login.
+ const urls=[new URL(PUBLICATION_METADATA_PATH,document.baseURI).href,
+  'https://raw.githubusercontent.com/MrAnderson2714/Report/main/data/publication.json'];
+ let lastError='';
+ for(const path of urls){
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    const url=new URL(path);url.searchParams.set('fresh',Date.now()+'-'+attempt);
+    const response=await fetch(url.href,{cache:'no-store'});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const meta=await response.json();
+    const source=meta?.maxSourceModifiedAt??meta?.maxDate;
+    const timestamp=sourceTimestamp(source);
+    if(!Number.isFinite(timestamp))throw Error('maxSourceModifiedAt ausente ou inválido');
+    stamp.textContent=formatSourceDate(timestamp);
+    stamp.title='Data pública de data/publication.json';
+    return;
+   }catch(e){lastError=e.message; if(attempt<2)await new Promise(resolve=>setTimeout(resolve,600*(attempt+1)));}
+  }
+ }
+ // Nao mostrar data local como se fosse a data oficial do repositorio.
+ stamp.textContent='Não informada';
+ stamp.title='Falha na leitura pública de publication.json: '+lastError;
+ console.warn('REPORT: publication.json indisponível',lastError);
 }
