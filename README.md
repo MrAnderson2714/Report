@@ -195,3 +195,10 @@ O KPI lê `data/publication.json` no GitHub Pages, inclusive após F5. O fronten
 - Alinhamento horizontal entre as quatro tabelas mantido.
 - `index.html` e `js/dashboard-tools.js`: referencias de cache atualizadas para v1.8.26.
 - Dados, calculos, filtros, Worker e autenticacao preservados. Teste visual de exportacao no navegador: NAO VALIDADO.
+
+## v1.8.27 - upload somente apos login GitHub (07/12/2026)
+- `js/upload.js`: janela de carregamento nao abre antes de sessao GitHub autorizada e verificada pelo Worker. Botao desabilitado sem login, reabilitado apos confirmacao, e novamente bloqueado apos logout/expiracao detectada.
+- Processamento de Excel bloqueado adicionalmente sem sessao; dashboard publico, exportacao PNG e leitura das bases permanecem disponiveis.
+- `index.html`: versao e cache do upload atualizados.
+- Worker OAuth, bases, filtros, metricas e layout do painel nao alterados.
+- Teste real com GitHub OAuth: nao validado.
