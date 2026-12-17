@@ -1,3 +1,11 @@
+## v1.8.34 - filtros e dados temporais de comportamento (16/12/2026)
+- Origem: Report-main.txt v1.8.33, mais Excel Bahia/Sergipe e Nordeste anexados.
+- `js/processor.js`: reconhece coluna `Fim` por cabecalho e a preserva como `Fim` no JSON para cada OS; hora nao e arredondada na persistencia.
+- `js/comportamento.js`: arredondamento da hora para 30 minutos no grafico; barras por janela utilizam `Intervalo de Tempo`, sem inferir pela hora de baixa.
+- `comportamento.html`: filtros Grupo Regional, ND/PME/BL/MIGRAÇÃO, UF, Cidade, Canais.
+- Os dados de producao `data/base.json` foram preservados. E necessario publicar novamente os Excel para preencher `Fim` na base compartilhada.
+- Limites: formato de `Fim` numerico de data completa e mapeamento de grupo/segmento dependem de homologacao no navegador. Nao publicar sem conferir os resultados.
+
 ## v1.8.33 - iframe Comportamento (16/12/2026)
 - Fonte: exportação `Report-main.txt` fornecida pelo usuário, identificada como v1.8.32.
 - Adicionada navegação `Comportamento` e página `comportamento.html`, com gráficos SVG responsivos em módulos independentes.
