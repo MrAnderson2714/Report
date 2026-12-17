@@ -1,3 +1,10 @@
+## v1.8.46 | 17/12/2026
+- Navegação: Evolução antes de Visão técnica.
+- Evolução: botões de Grupo Regional e ND/PME/BL/Migração no padrão da Visão Técnica, mantendo UF, cidade e canal.
+- Persistência local por iframe: filtros e rolagem, e restauração da última aba; não sincroniza entre navegadores.
+- Sem alterações nas regras de indicadores, JSON ou Worker.
+- Homologação no GitHub Pages pendente.
+
 
 
 Versão v1.8.45: Consulta com status normalizados e iframe versionado. Homologação GitHub Pages pendente.
