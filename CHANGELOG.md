@@ -1,4 +1,8 @@
-## v1.8.43 - 17/12/2026
+## v1.8.44 - 17/12/2026
+- consulta.html: classificacao BL por id_os 43/44 ou descricao INSTALAR PONTO VIRTUA; status operacional padronizado; codigo da baixa vazio para PENDENTE/EM ROTA.
+- index.html: versionamento.
+
+## v1.8.44 - 17/12/2026
 Classificação da OS na Consulta por id_os, alinhada aos segmentos de js/painel/config.js: ND (1,51,516), BL (43,44), MIGRAÇÃO (24); PME somente ND. Outros tipos N/A. Sem alteração de indicadores.
 
 ## v1.8.42 | 17/12/2026

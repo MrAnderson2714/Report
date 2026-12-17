@@ -1,4 +1,4 @@
-## v1.8.43 - 17/12/2026
+## v1.8.44 - 17/12/2026
 Classificação da OS na Consulta por id_os, alinhada aos segmentos de js/painel/config.js: ND (1,51,516), BL (43,44), MIGRAÇÃO (24); PME somente ND. Outros tipos N/A. Sem alteração de indicadores.
 
 ## v1.8.42 | 17/12/2026
@@ -327,3 +327,6 @@ O KPI lê `data/publication.json` no GitHub Pages, inclusive após F5. O fronten
 - `index.html`: v1.8.28 e cache do módulo atualizado.
 - Worker, JSON operacionais, regras de negócio, filtros, exportação PNG e acesso ao upload preservados.
 - Leitura remota em GitHub Pages e janela anônima: PENDENTE DE HOMOLOGAÇÃO.
+
+### v1.8.44
+Consulta: classificacao por OS, status FINALIZADA/PENDENTE/EM ROTA/QUEBRA/CANCELADA e baixa vazia para pendente/em rota.
