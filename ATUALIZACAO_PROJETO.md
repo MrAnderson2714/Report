@@ -1,4 +1,12 @@
-## v1.8.46 | 17/12/2026
+
+## v1.8.47 - 17/12/2026
+- Visão técnica e Evolução: filtro Cidade usa NM_CIDADE do cadastro normalizado, não SIGLA.
+- Alternância ND/PME/BL/MIGRAÇÃO preserva UF e Cidade selecionadas; opções incompatíveis com novo escopo podem ser limpas.
+- Visão técnica: persistência local de grupo, indicador, UF, cidade, canal, UN, login, código e rolagem.
+- Evolução: preservação dos filtros ao alternar indicadores e migração da preferência anterior.
+- Bases e Worker não modificados. Teste no GitHub Pages pendente.
+
+## v1.8.47 | 17/12/2026
 - Navegação: Evolução antes de Visão técnica.
 - Evolução: botões de Grupo Regional e ND/PME/BL/Migração no padrão da Visão Técnica, mantendo UF, cidade e canal.
 - Persistência local por iframe: filtros e rolagem, e restauração da última aba; não sincroniza entre navegadores.
