@@ -1,3 +1,6 @@
+## v1.8.41 | 17/12/2026
+Consulta: formulário compacto; Segmentação junto de Contrato; TIPO_OS relacionado a tipo_os.json; Código da Baixa relacionado a responsavel.json (409 exibido como EXECUTADA OK); campos de canal na mesma linha. Sem alteração de regras de indicadores. Homologação visual pendente.
+
 ## v1.8.40 - Consulta de contrato (17/12/2026)
 - Nova aba Consulta com lupa e iframe `consulta.html`.
 - Cascata Grupo Regional, UF, NM_CIDADE; busca exata de contrato ou numero_os somente ao clicar BUSCAR.
