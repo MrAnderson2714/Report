@@ -1,3 +1,6 @@
+## v1.8.43 - 17/12/2026
+Classificação da OS na Consulta por id_os, alinhada aos segmentos de js/painel/config.js: ND (1,51,516), BL (43,44), MIGRAÇÃO (24); PME somente ND. Outros tipos N/A. Sem alteração de indicadores.
+
 ## v1.8.42 | 17/12/2026
 Consulta: Recurso Pai renomeado para UN; OS em três linhas, quatro colunas nas duas primeiras e três na última; Classificação ND, ND (PME), BL ou MIGRAÇÃO inferida dos campos operacionais. Layout responsivo. Sem alterações de cálculos. Validação visual pendente.
 
