@@ -1,3 +1,6 @@
+
+
+Versão v1.8.45: Consulta com status normalizados e iframe versionado. Homologação GitHub Pages pendente.
 ## v1.8.44 - 17/12/2026
 Classificação da OS na Consulta por id_os, alinhada aos segmentos de js/painel/config.js: ND (1,51,516), BL (43,44), MIGRAÇÃO (24); PME somente ND. Outros tipos N/A. Sem alteração de indicadores.
 

@@ -1,3 +1,9 @@
+## v1.8.45 - 17/12/2026
+- Consulta: status padronizados FINALIZADA, QUEBRA, CANCELADA, PENDENTE, EM ROTA.
+- Atualizado URL versionado do iframe Consulta para evitar HTML antigo em cache.
+- Mantida classificação ND/BL por OS e código de baixa vazio para PENDENTE/EM ROTA.
+- Homologação GitHub Pages pendente.
+
 ## v1.8.44 - 17/12/2026
 - consulta.html: classificacao BL por id_os 43/44 ou descricao INSTALAR PONTO VIRTUA; status operacional padronizado; codigo da baixa vazio para PENDENTE/EM ROTA.
 - index.html: versionamento.
