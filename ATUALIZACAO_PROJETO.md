@@ -1,3 +1,10 @@
+## v1.8.35 - correção de integração do iframe Comportamento (16/12/2026)
+- Diagnóstico: a v1.8.34 incluía filtros no HTML, mas o normalizador não transportava `Fim` e `Intervalo de Tempo` aos gráficos. O script também consultava `r.type` como segmento e `r.parent` como UN, campos incompatíveis com o modelo real.
+- `js/painel/data-model.js`: acrescenta `fim`, `dia`, `interval` derivados dos campos originais da base, sem modificar cálculos anteriores.
+- `js/comportamento.js`: usa `segmentation` e `un` normalizados, concatena Data e Fim quando ambos presentes e aplica filtros sobre campos reais.
+- `comportamento.html`, `index.html`: atualização da versão e cache do iframe.
+- A base existente não foi substituída. É necessário novo upload para popular Fim. Validação visual em produção ainda pendente.
+
 ## v1.8.34 - filtros e dados temporais de comportamento (16/12/2026)
 - Origem: Report-main.txt v1.8.33, mais Excel Bahia/Sergipe e Nordeste anexados.
 - `js/processor.js`: reconhece coluna `Fim` por cabecalho e a preserva como `Fim` no JSON para cada OS; hora nao e arredondada na persistencia.
