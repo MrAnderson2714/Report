@@ -1,4 +1,12 @@
 
+## v1.8.48 | 17/12/2026 | Indicadores por contrato distinto
+- `js/painel/metricas.js`: ROTA, FINALIZADA, LIBERADA, DESATRELADA, CANCELADA, EM CAMPO, PENDENTE e PREVISÃO contam contratos distintos no recorte filtrado.
+- `js/painel/tabela-resumo.js`: LIBERADA + DESATRELADA usa a união distinta de contratos das duas situações.
+- `% PRODUTIVIDADE`: PREVISÃO/ROTA em contratos distintos. `% QUEBRA`: OS com quebra/(OS com quebra + OS finalizadas), com chave Contrato + OS.
+- Escopo: métricas do Painel de controle; os demais módulos preservam sua lógica de OS. Backup completo da v1.8.47 criado antes da edição.
+- Pendente: homologação visual no GitHub Pages e validação operacional com contrato 6039369.
+
+
 ## v1.8.47 - 17/12/2026
 - Visão técnica e Evolução: filtro Cidade usa NM_CIDADE do cadastro normalizado, não SIGLA.
 - Alternância ND/PME/BL/MIGRAÇÃO preserva UF e Cidade selecionadas; opções incompatíveis com novo escopo podem ser limpas.
