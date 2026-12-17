@@ -1,3 +1,6 @@
+## v1.8.42 | 17/12/2026
+Consulta: Recurso Pai renomeado para UN; OS em três linhas, quatro colunas nas duas primeiras e três na última; Classificação ND, ND (PME), BL ou MIGRAÇÃO inferida dos campos operacionais. Layout responsivo. Sem alterações de cálculos. Validação visual pendente.
+
 ## v1.8.41 | 17/12/2026
 Consulta: formulário compacto; Segmentação junto de Contrato; TIPO_OS relacionado a tipo_os.json; Código da Baixa relacionado a responsavel.json (409 exibido como EXECUTADA OK); campos de canal na mesma linha. Sem alteração de regras de indicadores. Homologação visual pendente.
 
