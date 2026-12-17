@@ -1,3 +1,13 @@
+## v1.8.31 - leitura da agenda agrupada (16/12/2026)
+- Fonte: `agenda.json` anexo comparado com `data/agenda.json.gz`: conteudo descompactado identico (SHA-256).
+- Diagnostico: o arquivo agrupa `ORDENS[]` por `NR_CONTRATO`; o codigo anterior esperava `NR_ORDEM_SERVICO` na raiz, prejudicando o cruzamento de canal e o expurgo de migracao.
+- `js/agenda-adapter.js`: converte estrutura agrupada em registros de contrato + OS, sem alterar valores originais; tambem aceita formato plano legado.
+- `js/processor.js` e `js/painel/data-model.js`: utilizam o mesmo adaptador para correspondencia de chaves.
+- `tests/agenda-adapter.test.mjs`: valida 5.553 contratos, 9.497 ordens, canal, formato legado e cruzamento de migracao.
+- `data/agenda.json.gz` foi preservado sem recompactacao porque ja corresponde exatamente ao arquivo fornecido.
+- `index.html`, `painel.html`, README, CHANGELOG e ATUALIZACAO_PROJETO atualizados.
+- Teste visual e integracao real GitHub Pages/Worker: NAO TESTADOS.
+
 ## v1.8.30 - KPI independente e campo unico de data (07/12/2026)
 - `js/publication-kpi.js`: modulo independente de login/OAuth; busca `data/publication.json` diretamente, sem localStorage e sem fallback remoto. Exibe erro observavel se a leitura falhar.
 - `worker/worker.js`: novas publicacoes gravam `dataAtualizacao` no formato `DD/MM/YYYY HH:MM:SS`, calculado da maior data ISO no fuso America/Sao_Paulo. Preserva campos de auditoria.

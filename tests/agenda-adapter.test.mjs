@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {flattenAgenda} from '../js/agenda-adapter.js';
+import {normalize} from '../js/painel/data-model.js';
+import {applyBusinessRules} from '../js/processor.js';
+import fs from 'node:fs';import zlib from 'node:zlib';
+const grouped=JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../data/agenda.json.gz',import.meta.url))));
+const flat=flattenAgenda(grouped);
+assert.equal(grouped.length,5553);assert.equal(flat.length,9497);
+assert.equal(flat[0].NR_CONTRATO,grouped[0].NR_CONTRATO);
+assert.equal(flat[0].NR_ORDEM_SERVICO,grouped[0].ORDENS[0].NR_ORDEM_SERVICO);
+assert.deepEqual(flattenAgenda(flat),flat);
+const key=flat[0];
+const normalized=normalize({base:[{Contrato:key.NR_CONTRATO,numero_os:key.NR_ORDEM_SERVICO,'Código IBGE':'1'}],cities:[{CD_IBGE:'1',NM_GRUPO:'Grupo Teste'}],agenda:grouped,responsible:[]});
+assert.equal(normalized[0].channel,key.NM_CANAL_VENDA_GRUPO);
+const part={rows:[{id_os:'24',Contrato:key.NR_CONTRATO,numero_os:key.NR_ORDEM_SERVICO,'Código IBGE':'1',Produto:'', 'Segmentação':''}],stats:{migrationExpurged:0}};
+applyBusinessRules([part],{agenda:grouped,cidades:[{CD_IBGE:'1',NM_SEGMENTO_MUNICIPIO:'GPON'}],prd:[]});
+assert.equal(part.rows.length,1);
+console.log('agenda grouped OK');
