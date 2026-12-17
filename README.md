@@ -1,3 +1,12 @@
+## v1.8.36 - comportamento com base publicada e icone (16/12/2026)
+- Origem: Report-main.txt, v1.8.35, exportado do GitHub pelo usuario.
+- Causa: filtros usavam r.type como segmento (tipo de OS), nao a regra SEGMENTS homologada; grupo podia nao corresponder ao valor de `NM_GRUPO`. Resultado: linhas zeradas mesmo com base publicada.
+- `js/comportamento.js`: reutiliza `SEGMENTS` e chave `group` do modelo tecnico; transporta campos `fim` + `dia` para timestamp de baixa, `interval` para janela e `un` para localizacao. Mantem carregamento publico via loadAll.
+- `comportamento.html`: referencia do modulo atualizada e texto de ajuda corrigido.
+- `index.html`: icone de grafico no botao Comportamento e versao v1.8.36.
+- Base JSON, Worker, OAuth e regras de outros iframes preservados.
+- Teste real no GitHub Pages ainda nao executado.
+
 ## v1.8.35 - correção de integração do iframe Comportamento (16/12/2026)
 - Diagnóstico: a v1.8.34 incluía filtros no HTML, mas o normalizador não transportava `Fim` e `Intervalo de Tempo` aos gráficos. O script também consultava `r.type` como segmento e `r.parent` como UN, campos incompatíveis com o modelo real.
 - `js/painel/data-model.js`: acrescenta `fim`, `dia`, `interval` derivados dos campos originais da base, sem modificar cálculos anteriores.
