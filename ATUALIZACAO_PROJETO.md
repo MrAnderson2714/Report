@@ -1,3 +1,12 @@
+## v1.8.38 - melhorias visuais do iframe Comportamento (16/12/2026)
+- Fonte: Report-main.txt exportado do GitHub, v1.8.37.
+- Linha cumulativa compactada em 205px, usando largura total do frame, com percentual acima de cada marcador.
+- Seletor de Quebra por localização inclui Grupo Canal, utilizando `channel` normalizado.
+- Pareto de códigos convertido em barras horizontais, decrescentes pela participação percentual das quebras.
+- Nova tabela Quebra por hora com hora arredondada a 30 minutos, volume de quebras do intervalo, % cumulativa e códigos[volume] decrescentes na mesma linha.
+- Linha e tabela compartilham a função `hourly()` para evitar divergências; demais módulos e regras de negócio preservados.
+- Teste visual em GitHub Pages: NÃO EXECUTADO.
+
 ## v1.8.37 - correção de filtros que zeravam Comportamento
 - Origem: pacote completo v1.8.36.
 - Causa comprovada: seletor usava `Bahia/Sergipe` e `Nordeste`, mas o modelo retorna `Grupo Bahia/Sergipe` e `Grupo Nordeste`. Igualdade eliminava 100% dos registros.
