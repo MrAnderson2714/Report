@@ -1,3 +1,11 @@
+## v1.8.40 - Consulta de contrato (17/12/2026)
+- Nova aba Consulta com lupa e iframe `consulta.html`.
+- Cascata Grupo Regional, UF, NM_CIDADE; busca exata de contrato ou numero_os somente ao clicar BUSCAR.
+- Consulta publica `base.json`, `cidades.json.gz`, `agenda.json.gz`, `prd.json.gz`; associa cidade por CD_IBGE e canal por NR_CONTRATO + NR_ORDEM_SERVICO.
+- Exibe todas as OS do contrato dentro da localidade selecionada, N/A para campos indisponiveis, NAO ENCONTRADO sem correspondencia.
+- Campo Produto mantido bruto quando nao existe chave de produto homologada; `id_status` e `id_baixa` exibidos como dados da base, nao classificados artificialmente.
+- Sem alteracoes no Worker ou no processamento dos Excel. Teste real no GitHub Pages pendente.
+
 ## v1.8.39 (17/12/2026) - refinamento visual e navegação
 Origem: pacote completo v1.8.38. Arquivos modificados: index.html, comportamento.html, README.md, CHANGELOG.md, ATUALIZACAO_PROJETO.md.
 - Tabela Quebra por hora: fonte de 12px para 10px, altura de linha 1.05, padding vertical 2px, espaçamento de tags mínimo.
