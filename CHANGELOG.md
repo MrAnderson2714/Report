@@ -1,3 +1,10 @@
+## v1.8.39 (17/12/2026) - refinamento visual e navegação
+Origem: pacote completo v1.8.38. Arquivos modificados: index.html, comportamento.html, README.md, CHANGELOG.md, ATUALIZACAO_PROJETO.md.
+- Tabela Quebra por hora: fonte de 12px para 10px, altura de linha 1.05, padding vertical 2px, espaçamento de tags mínimo.
+- Abas: Painel de controle (ícone tabela); Visão técnica (ícone técnico com chave); Evolução (ícone linha).
+- Preservados data/base.json, scripts de cálculos, autenticação, publicação e estrutura do repositório.
+- Teste visual no GitHub Pages NÃO VALIDADO; publicação NÃO REALIZADA.
+
 ## v1.8.38 - melhorias visuais do iframe Comportamento (16/12/2026)
 - Fonte: Report-main.txt exportado do GitHub, v1.8.37.
 - Linha cumulativa compactada em 205px, usando largura total do frame, com percentual acima de cada marcador.
