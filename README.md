@@ -1,3 +1,10 @@
+## v1.8.37 - correção de filtros que zeravam Comportamento
+- Origem: pacote completo v1.8.36.
+- Causa comprovada: seletor usava `Bahia/Sergipe` e `Nordeste`, mas o modelo retorna `Grupo Bahia/Sergipe` e `Grupo Nordeste`. Igualdade eliminava 100% dos registros.
+- Corrigidos valores do seletor e chave `MIGRACAO` para coincidir com `SEGMENTS` do painel técnico.
+- Base real preservada. Teste Node sobre a base original: 3.064 registros deduplicados, ND Bahia/Sergipe 417 e ND Nordeste 870.
+- Pendência: validação visual no GitHub Pages e homologação dos gráficos e demais filtros.
+
 ## v1.8.36 - comportamento com base publicada e icone (16/12/2026)
 - Origem: Report-main.txt, v1.8.35, exportado do GitHub pelo usuario.
 - Causa: filtros usavam r.type como segmento (tipo de OS), nao a regra SEGMENTS homologada; grupo podia nao corresponder ao valor de `NM_GRUPO`. Resultado: linhas zeradas mesmo com base publicada.
