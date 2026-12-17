@@ -1,3 +1,12 @@
+## v1.8.32 - canais no ranking tecnico (16/12/2026)
+- Origem: pacote completo v1.8.31.
+- `tecnico.html`: novo filtro `Todos os canais`, acima do ranking, ao lado dos filtros existentes.
+- `js/tecnico/inicio.js`: lista canais distintos de `NM_CANAL_VENDA_GRUPO` relacionados as quebras na linha de cada codigo; filtro por igualdade exata de canal, combinado com filtros existentes.
+- `js/tecnico/canais.js`: agrupa rotulos sem duplicar OS e preserva `Nao Informado` para registros sem canal.
+- `css/tecnico/tecnico.css`: etiquetas discretas na primeira coluna sem mudar a grade de indicadores.
+- `tests/tecnico-canais.test.mjs`: regressao de agrupamento e filtro.
+- Nenhuma mudanca em dados, Worker, formulas ou painel geral. Homologacao visual em navegador pendente.
+
 ## v1.8.31 - leitura da agenda agrupada (16/12/2026)
 - Fonte: `agenda.json` anexo comparado com `data/agenda.json.gz`: conteudo descompactado identico (SHA-256).
 - Diagnostico: o arquivo agrupa `ORDENS[]` por `NR_CONTRATO`; o codigo anterior esperava `NR_ORDEM_SERVICO` na raiz, prejudicando o cruzamento de canal e o expurgo de migracao.

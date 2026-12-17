@@ -4,3 +4,10 @@ body.dark-theme{background:#15191f;color:#f2f4f7}body.dark-theme .filters,body.d
 body.dark-theme .qb,body.dark-theme .qb *,body.dark-theme .qb-cell,body.dark-theme .qb-cell *,body.dark-theme td:last-child .badge,body.dark-theme td:last-child .badge *{color:#171717!important}
 
 body.dark-theme td .rate,body.dark-theme td .rate.good,body.dark-theme td .rate.warn,body.dark-theme td .rate.bad{color:#171717!important}
+
+/* v1.8.32: canais na mesma celula dos codigos, sem coluna extra. */
+.channel-tags{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:12px;vertical-align:middle;max-width:65%;}
+.channel-tag{display:inline-block;padding:2px 7px;border-radius:6px;background:#e7edf4;color:#30425a;font-size:10px;font-weight:600;white-space:nowrap;}
+#channel{min-width:165px;max-width:210px;}
+@media(max-width:800px){.channel-tags{max-width:100%;margin-left:6px}.channel-tag{white-space:normal}}
+@media(prefers-color-scheme:dark){.channel-tag{background:#3c4758;color:#fff}}
