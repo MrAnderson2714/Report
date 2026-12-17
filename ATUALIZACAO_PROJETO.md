@@ -1,3 +1,13 @@
+## v1.8.33 - iframe Comportamento (16/12/2026)
+- Fonte: exportação `Report-main.txt` fornecida pelo usuário, identificada como v1.8.32.
+- Adicionada navegação `Comportamento` e página `comportamento.html`, com gráficos SVG responsivos em módulos independentes.
+- `js/comportamento.js` reutiliza `loadAll`, `normalize`, `deduplicate` e `statusOf` do pipeline real. Não altera indicadores existentes.
+- Gráfico de quebra por UF/Cidade/UN e Pareto de códigos usam dados oficiais; % quebra usa quebras/(quebras+finalizadas).
+- LIMITAÇÃO DE DADOS: `data/base.json` atual contém `Data` sem hora de baixa. Gráfico cumulativo por hora e barras por janela mostram mensagem de indisponibilidade, não inventam horários. Quando houver campo real de timestamp, mapear o campo e validar regras temporais.
+- Tooltip com fundo de 80% de opacidade, cores por modo; comportamento responsivo.
+- `README.md`, `CHANGELOG.md`, `ATUALIZACAO_PROJETO.md` atualizados. Worker e bases preservados.
+- Teste visual real e integração de hora de baixa: PENDENTES.
+
 ## v1.8.32 - canais no ranking tecnico (16/12/2026)
 - Origem: pacote completo v1.8.31.
 - `tecnico.html`: novo filtro `Todos os canais`, acima do ranking, ao lado dos filtros existentes.
