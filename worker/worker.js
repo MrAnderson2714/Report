@@ -63,6 +63,16 @@ export default {async fetch(req,env){const url=new URL(req.url),path=url.pathnam
   const raw=await env.SESSIONS.get('ticket:'+data.ticket);if(!raw)return j({error:'Ticket expirado ou ja utilizado'},401,headers);await env.SESSIONS.delete('ticket:'+data.ticket);const payload=await unseal(env,raw);
   const user=await allowedUser(env,payload.token);if(!user)return j({error:'Permissao de escrita nao confirmada'},403,headers);const bearer=random();await env.SESSIONS.put('session:'+bearer,await seal(env,{token:payload.token,login:user.login}),{expirationTtl:28800});return j({authorized:true,login:user.login,sessionToken:bearer,expiresIn:28800},200,headers);
  }
+ if(path==='/visits'&&req.method==='GET'){
+  if(!originOK(req,env))return j({error:'Origem negada'},403,headers);
+  if(!env.SESSIONS||!env.SESSION_SECRET)return j({available:false},503,headers);
+  const ip=req.headers.get('CF-Connecting-IP');if(!ip)return j({available:false},503,headers);
+  const data=new TextEncoder().encode(env.SESSION_SECRET+':visits:'+ip);
+  const digest=await crypto.subtle.digest('SHA-256',data);const id=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  const key='visitor:'+id;const existing=await env.SESSIONS.get(key);
+  if(!existing){await env.SESSIONS.put(key,'1');const old=Number(await env.SESSIONS.get('visits:total')||0);await env.SESSIONS.put('visits:total',String(old+1));}
+  return j({available:true,visitors:Number(await env.SESSIONS.get('visits:total')||0),approximate:true},200,{...headers,'Cache-Control':'no-store'});
+ }
  if(path==='/session'&&req.method==='GET'){
   const s=await session(req,env);if(!s)return j({authorized:false},401,headers);const user=await allowedUser(env,s.token);if(!user)return j({authorized:false},403,headers);return j({authorized:true,login:user.login},200,headers);
  }

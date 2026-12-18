@@ -1,3 +1,9 @@
+## v1.8.49 | 18/12/2026
+- Rodapé: contador aproximado de IPs distintos via Worker /visits e KV SESSIONS, hash com segredo; não grava IP bruto. Contagem não é exata em concorrência/KV eventual. Worker precisa ser publicado separadamente.
+- Verificação de base a cada 300 segundos com HEAD, sem troca de aba; iframe atual só recarrega quando ETag/Last-Modified mudar, podendo haver breve atualização visual.
+- Evolução: barras de volume de quebras por horário com eixo esquerdo e linha percentual no eixo direito; legendas dos gráficos 2/3 e fonte mínima 12px.
+- Não validado no GitHub Pages/Worker.
+
 
 ## v1.8.48 | 17/12/2026 | Indicadores por contrato distinto
 - `js/painel/metricas.js`: ROTA, FINALIZADA, LIBERADA, DESATRELADA, CANCELADA, EM CAMPO, PENDENTE e PREVISÃO contam contratos distintos no recorte filtrado.
