@@ -1,3 +1,7 @@
+# v1.8.55 | Contratos (30/12/2026)
+
+Novo iframe `contratos.html` com acesso dependente de sessão GitHub validada no Worker, filtros operacionais, busca, expansão por OS e exportação CSV. Sem alterações nas métricas e bases. A proteção de interface não restringe a URL pública de `data/base.json`; proteção real requer endpoint autenticado no servidor. Homologação no Pages pendente.
+
 ## v1.8.54 - 30/12/2026
 Exportacao Evolucao: SVG text-anchor respeitado, texto de tspan sem duplicacao e recorte por grafico. Corrige sobreposicao de rotulos no Pareto e localizacao. Sem alteracao de indicadores. Teste visual em GitHub Pages pendente.
 
