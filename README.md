@@ -1,3 +1,8 @@
+## v1.8.50 | 30/12/2026
+- Exportação PNG compacta do Painel de controle e captura dos iframes Evolução, Visão técnica e Consulta, com data de atualização no cabeçalho.
+- Captura dos outros iframes via SVG foreignObject: depende de suporte do navegador e pode falhar com estilos/elementos não serializáveis. Não homologado no GitHub Pages.
+- Backup integral anterior às alterações preservado fora do pacote.
+
 ## v1.8.49 | 18/12/2026
 - Rodapé: contador aproximado de IPs distintos via Worker /visits e KV SESSIONS, hash com segredo; não grava IP bruto. Contagem não é exata em concorrência/KV eventual. Worker precisa ser publicado separadamente.
 - Verificação de base a cada 300 segundos com HEAD, sem troca de aba; iframe atual só recarrega quando ETag/Last-Modified mudar, podendo haver breve atualização visual.
