@@ -79,7 +79,8 @@ async function exportIframe(frame){
    svgTasks.push({el,r});return;
   }
   if(tag==='canvas'){
-   try{ctx.drawImage(el,r.x,r.y,r.w,r.h)}catch(e){}return;
+   // Canvas externo não é desenhado: pode estar contaminado.
+   return;
   }
   if(tag==='input'||tag==='select'||tag==='button'){
    const value=tag==='select'?el.selectedOptions?.[0]?.textContent:(tag==='input'?el.value:el.textContent);
@@ -105,18 +106,43 @@ async function exportIframe(frame){
   if(line&&y<=r.y+r.h)ctx.fillText(line,r.x+4,y,max);
  }
  const svgTasks=[];paint(root);
- // Desenha SVGs puros em camada separada, sem foreignObject nem URLs externas.
+ // Desenho de primitivas SVG diretamente no Canvas, sem Image/drawImage.
  for(const {el,r} of svgTasks){
-  try{
-   const copy=el.cloneNode(true);
-   copy.querySelectorAll('image,foreignObject,script,use').forEach(n=>n.remove());
-   copy.setAttribute('xmlns','http://www.w3.org/2000/svg');
-   copy.setAttribute('width',String(Math.max(1,r.w)));copy.setAttribute('height',String(Math.max(1,r.h)));
-   const data=new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'});
-   const url=URL.createObjectURL(data);const image=new Image();
-   try{await new Promise((ok,fail)=>{image.onload=ok;image.onerror=fail;image.src=url});ctx.drawImage(image,r.x,r.y,r.w,r.h)}
-   finally{URL.revokeObjectURL(url)}
-  }catch(e){console.warn('Gráfico SVG não exportado:',e)}
+  const vb=el.viewBox?.baseVal;
+  const sx=vb?.width?r.w/vb.width:1,sy=vb?.height?r.h/vb.height:1;
+  ctx.save();ctx.translate(r.x,r.y);ctx.scale(sx,sy);
+  if(vb?.width)ctx.translate(-vb.x,-vb.y);
+  function svgPaint(node){
+   const tag=node.tagName?.toLowerCase();if(!tag)return;
+   const style=win.getComputedStyle(node);
+   if(style.display==='none'||style.visibility==='hidden')return;
+   ctx.save();
+   const transform=node.transform?.baseVal?.consolidate()?.matrix;
+   if(transform)ctx.transform(transform.a,transform.b,transform.c,transform.d,transform.e,transform.f);
+   const fill=style.fill,stroke=style.stroke;
+   const num=(key,def=0)=>parseFloat(node.getAttribute(key))||def;
+   ctx.beginPath();let drawn=true;
+   if(tag==='rect')ctx.rect(num('x'),num('y'),num('width'),num('height'));
+   else if(tag==='line'){ctx.moveTo(num('x1'),num('y1'));ctx.lineTo(num('x2'),num('y2'))}
+   else if(tag==='circle'){ctx.arc(num('cx'),num('cy'),num('r'),0,Math.PI*2)}
+   else if(tag==='ellipse'){ctx.ellipse(num('cx'),num('cy'),num('rx'),num('ry'),0,0,Math.PI*2)}
+   else if(tag==='polyline'||tag==='polygon'){
+    const pts=Array.from(node.points||[]);
+    pts.forEach((pt,i)=>i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y));if(tag==='polygon')ctx.closePath();
+   }else if(tag==='path'){
+    try{const path=new Path2D(node.getAttribute('d')||'');if(fill!=='none'){ctx.fillStyle=fill;ctx.fill(path)}if(stroke!=='none'){ctx.strokeStyle=stroke;ctx.lineWidth=parseFloat(style.strokeWidth)||1;ctx.stroke(path)}}catch(e){}
+    drawn=false;
+   }else if(tag==='text'||tag==='tspan'){
+    const size=parseFloat(style.fontSize)||12;
+    ctx.font=`${style.fontWeight} ${size}px Arial`;ctx.fillStyle=fill==='none'?style.color:fill;
+    ctx.textBaseline='alphabetic';ctx.fillText(node.textContent||'',num('x'),num('y'));
+    drawn=false;
+   }else drawn=false;
+   if(drawn){if(fill&&fill!=='none'){ctx.fillStyle=fill;ctx.fill()}if(stroke&&stroke!=='none'){ctx.strokeStyle=stroke;ctx.lineWidth=parseFloat(style.strokeWidth)||1;ctx.stroke()}}
+   if(tag!=='text')for(const child of node.children)svgPaint(child);
+   ctx.restore();
+  }
+  svgPaint(el);ctx.restore();
  }
  ctx.restore();
  const blob=await new Promise((resolve,reject)=>{try{canvas.toBlob(resolve,'image/png')}catch(e){reject(e)}});

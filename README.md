@@ -1,3 +1,6 @@
+## v1.8.53 - 30/12/2026
+Correção complementar: SVGs dos gráficos são desenhados diretamente com primitivas Canvas; removidos todos os drawImage da exportação dos iframes. Sem fontes externas e sem contaminação de Canvas por imagens SVG. Validação no navegador pendente.
+
 ## v1.8.52 - 30/12/2026
 Correção da exportação PNG de Visão técnica, Evolução e Consulta: removido SVG foreignObject que contaminava o Canvas. Captura por primitivas Canvas e SVG isolado. Painel de controle inalterado. Validação no GitHub Pages pendente.
 
