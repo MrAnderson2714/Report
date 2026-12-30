@@ -1,3 +1,7 @@
+## v1.8.51 | 30/12/2026
+- Ajuste tipografico exclusivo da tabela % QUEBRA POR CANAL: fonte regular (sem negrito) na tela e no PNG; 7,5 px no exportador para reduzir cortes em colunas compactas. Sem alteracao de calculos ou bases.
+- Validacao visual no GitHub Pages pendente.
+
 ## v1.8.50 | 30/12/2026
 - Exportação PNG compacta do Painel de controle e captura dos iframes Evolução, Visão técnica e Consulta, com data de atualização no cabeçalho.
 - Captura dos outros iframes via SVG foreignObject: depende de suporte do navegador e pode falhar com estilos/elementos não serializáveis. Não homologado no GitHub Pages.

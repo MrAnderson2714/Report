@@ -73,3 +73,6 @@ body.dark-theme .matrix.summary tbody tr.highlight-rota td,body.dark-theme .matr
 .matrix.breaks td{height:auto;max-height:none;overflow:visible}
 .matrix.breaks .break-list{height:auto;max-height:none;overflow:visible}
 .matrix.breaks .break-item,.matrix.breaks .break-description{flex-shrink:0}
+
+/* v1.8.51: leitura dos indicadores por canal em colunas estreitas */
+#channelTable .metric-cell, #channelTable .metric-cell span {font-weight:400!important;font-family:Arial,Helvetica,sans-serif!important;}
