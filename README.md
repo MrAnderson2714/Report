@@ -1,3 +1,9 @@
+## v1.8.56 - 30/12/2026
+- Corrigido filtro de classificacao de Contratos para usar registro normalizado.
+- Mantidas OS de base.json mesmo sem join de cidade; campos sem relacao exibidos com fallback.
+- Preservados os demais iframes, Worker e dados.
+- Validacao em GitHub Pages pendente.
+
 # v1.8.55 | Contratos (30/12/2026)
 
 Novo iframe `contratos.html` com acesso dependente de sessão GitHub validada no Worker, filtros operacionais, busca, expansão por OS e exportação CSV. Sem alterações nas métricas e bases. A proteção de interface não restringe a URL pública de `data/base.json`; proteção real requer endpoint autenticado no servidor. Homologação no Pages pendente.
