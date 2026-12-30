@@ -43,52 +43,84 @@ export async function exportDashboard(frame){
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`Quebra_Agenda_${new Date().toISOString().replace(/[:.]/g,'-')}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
 
-// Exportacao compacta dos demais iframes. O SVG preserva os graficos SVG
-// existentes; o navegador rasteriza uma copia sem alterar a tela atual.
+// Exportacao sem SVG foreignObject: somente primitivas locais no Canvas.
+// Evita canvas contaminado (SecurityError em toBlob no Chromium).
 async function exportIframe(frame){
  const doc=frame.contentDocument;
  const page=(frame.getAttribute('src')||'').split('?')[0].split('/').pop();
  const names={'tecnico.html':'Visão técnica','comportamento.html':'Evolução','consulta.html':'Consulta'};
- if(!names[page])throw Error('Iframe não reconhecido.');
+ if(!doc||!names[page])throw Error('Iframe não disponível para exportação.');
+ const root=doc.body,win=frame.contentWindow;
  const updated=document.getElementById('dataFreshnessValue')?.textContent?.trim()||'Não informada';
- const root=doc.body;
- const width=960;
- const copy=root.cloneNode(true);
- // Retira apenas elementos de interface que não pertencem ao relatório.
- copy.querySelectorAll('script,iframe,dialog').forEach(e=>e.remove());
- const source=[root,...root.querySelectorAll('*')];
- const target=[copy,...copy.querySelectorAll('*')];
- const view=frame.contentWindow;
- for(let i=0;i<Math.min(source.length,target.length);i++){
-   const a=source[i],b=target[i];
-   const st=view.getComputedStyle(a);
-   const css=['color','background-color','font-family','font-size','font-weight','line-height','padding','margin','border','border-radius','display','grid-template-columns','gap','align-items','justify-content','width','max-width','height','min-height','overflow','text-align','white-space'];
-   b.setAttribute('style',css.map(k=>k+':'+st.getPropertyValue(k)).join(';'));
-   if(a instanceof view.HTMLInputElement)b.setAttribute('value',a.value);
-   if(a instanceof view.HTMLSelectElement){const opt=b.querySelectorAll('option');opt.forEach((o,j)=>o.selected=j===a.selectedIndex)}
+ const bounds=root.getBoundingClientRect();
+ const fullWidth=Math.max(root.scrollWidth,doc.documentElement.scrollWidth,frame.clientWidth,1);
+ const fullHeight=Math.min(12000,Math.max(root.scrollHeight,doc.documentElement.scrollHeight,300));
+ const width=960,scale=width/fullWidth,header=54;
+ const canvas=document.createElement('canvas');canvas.width=width;canvas.height=Math.ceil(fullHeight*scale+header);
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='#b3212b';ctx.fillRect(0,0,width,header);
+ ctx.fillStyle='#fff';ctx.font='bold 17px Arial';ctx.fillText('QUEBRA DE AGENDA | '+names[page],14,24);
+ ctx.font='12px Arial';ctx.fillText('ATUALIZAÇÃO: '+updated,14,43);
+ ctx.save();ctx.translate(0,header);ctx.scale(scale,scale);
+ const baseX=bounds.left,baseY=bounds.top;
+ const hidden=el=>{const st=win.getComputedStyle(el);return st.display==='none'||st.visibility==='hidden'||Number(st.opacity)===0};
+ const rgb=c=>c&&c!=='transparent'&&!/^rgba\([^)]*,\s*0(?:\.0+)?\)$/.test(c);
+ const box=el=>{const r=el.getBoundingClientRect();return {x:r.left-baseX,y:r.top-baseY,w:r.width,h:r.height}};
+ function paint(el){
+  if(hidden(el)||el.tagName==='SCRIPT'||el.tagName==='STYLE'||el.tagName==='IFRAME'||el.tagName==='DIALOG')return;
+  const st=win.getComputedStyle(el),r=box(el);
+  if(r.w<=0||r.h<=0||r.y>fullHeight||r.y+r.h<0)return;
+  if(rgb(st.backgroundColor)){ctx.fillStyle=st.backgroundColor;ctx.fillRect(r.x,r.y,r.w,r.h)}
+  const bw=parseFloat(st.borderTopWidth)||0;
+  if(bw&&st.borderTopStyle!=='none'&&rgb(st.borderTopColor)){ctx.strokeStyle=st.borderTopColor;ctx.lineWidth=Math.min(2,bw);ctx.strokeRect(r.x,r.y,r.w,r.h)}
+  const tag=el.tagName.toLowerCase();
+  if(tag==='svg'){
+   // SVGs locais podem ser rasterizados sem foreignObject, scripts ou recursos externos.
+   svgTasks.push({el,r});return;
+  }
+  if(tag==='canvas'){
+   try{ctx.drawImage(el,r.x,r.y,r.w,r.h)}catch(e){}return;
+  }
+  if(tag==='input'||tag==='select'||tag==='button'){
+   const value=tag==='select'?el.selectedOptions?.[0]?.textContent:(tag==='input'?el.value:el.textContent);
+   drawText(value,r,st);return;
+  }
+  const direct=Array.from(el.childNodes).filter(n=>n.nodeType===3&&n.textContent.trim());
+  if(direct.length){
+   const text=direct.map(n=>n.textContent.trim()).join(' ');
+   drawText(text,r,st);
+  }
+  for(const child of el.children)paint(child);
  }
- copy.style.cssText+=';width:'+width+'px;max-width:'+width+'px;height:auto;overflow:visible;box-sizing:border-box;';
- const shell=doc.createElement('div');shell.style.cssText='width:'+width+'px;background:#fff;color:#14223b;font:13px Arial;padding:0;margin:0;';
- const head=doc.createElement('div');head.style.cssText='background:#b3212b;color:#fff;padding:15px 18px;font:bold 16px Arial;display:flex;justify-content:space-between;';
- const left=doc.createElement('span');left.textContent='QUEBRA DE AGENDA | '+names[page];
- const right=doc.createElement('span');right.textContent='ATUALIZAÇÃO: '+updated;
- head.append(left,right);shell.append(head,copy);
- // Medicao fora da tela para manter graficos e tabela completos.
- const host=doc.createElement('div');host.style.cssText='position:absolute;left:-20000px;top:0;width:'+width+'px;pointer-events:none;';host.append(shell);doc.body.append(host);
- try{
-  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-  const height=Math.min(12000,Math.max(300,Math.ceil(shell.scrollHeight)));
-  const xml=new XMLSerializer().serializeToString(shell);
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">'+xml+'</div></foreignObject></svg>';
-  const img=new Image();const src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+ function drawText(value,r,st){
+  if(!value)return;
+  const size=Math.max(7,Math.min(26,parseFloat(st.fontSize)||12));
+  ctx.font=`${st.fontWeight==='bold'||Number(st.fontWeight)>=600?'bold ':''}${size}px Arial`;
+  ctx.fillStyle=st.color||'#17263b';ctx.textBaseline='top';
+  const lines=String(value).replace(/\s+/g,' ').trim().split(' '),max=Math.max(1,r.w-8);
+  let line='',y=r.y+Math.max(0,(r.h-size*1.25)/2);
+  for(const word of lines){const next=line?line+' '+word:word;
+   if(ctx.measureText(next).width>max&&line){ctx.fillText(line,r.x+4,y,max);y+=size*1.15;line=word;if(y>r.y+r.h-size)break}else line=next;
+  }
+  if(line&&y<=r.y+r.h)ctx.fillText(line,r.x+4,y,max);
+ }
+ const svgTasks=[];paint(root);
+ // Desenha SVGs puros em camada separada, sem foreignObject nem URLs externas.
+ for(const {el,r} of svgTasks){
   try{
-   await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Falha ao renderizar a captura.'));img.src=src});
-   const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
-   const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);ctx.drawImage(img,0,0);
-   const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
-   if(!blob)throw Error('O navegador bloqueou a captura.');
-   downloadImage(blob,page.replace('.html',''));
-  }finally{URL.revokeObjectURL(src)}
- }finally{host.remove()}
+   const copy=el.cloneNode(true);
+   copy.querySelectorAll('image,foreignObject,script,use').forEach(n=>n.remove());
+   copy.setAttribute('xmlns','http://www.w3.org/2000/svg');
+   copy.setAttribute('width',String(Math.max(1,r.w)));copy.setAttribute('height',String(Math.max(1,r.h)));
+   const data=new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'});
+   const url=URL.createObjectURL(data);const image=new Image();
+   try{await new Promise((ok,fail)=>{image.onload=ok;image.onerror=fail;image.src=url});ctx.drawImage(image,r.x,r.y,r.w,r.h)}
+   finally{URL.revokeObjectURL(url)}
+  }catch(e){console.warn('Gráfico SVG não exportado:',e)}
+ }
+ ctx.restore();
+ const blob=await new Promise((resolve,reject)=>{try{canvas.toBlob(resolve,'image/png')}catch(e){reject(e)}});
+ if(!blob)throw Error('Falha ao gerar PNG.');
+ downloadImage(blob,page.replace('.html',''));
 }
 function downloadImage(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Quebra_Agenda_'+name+'_'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)}

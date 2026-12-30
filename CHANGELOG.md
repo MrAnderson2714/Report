@@ -1,3 +1,6 @@
+## v1.8.52 - 30/12/2026
+Correção da exportação PNG de Visão técnica, Evolução e Consulta: removido SVG foreignObject que contaminava o Canvas. Captura por primitivas Canvas e SVG isolado. Painel de controle inalterado. Validação no GitHub Pages pendente.
+
 ## v1.8.51 | 30/12/2026
 - Ajuste tipografico exclusivo da tabela % QUEBRA POR CANAL: fonte regular (sem negrito) na tela e no PNG; 7,5 px no exportador para reduzir cortes em colunas compactas. Sem alteracao de calculos ou bases.
 - Validacao visual no GitHub Pages pendente.
