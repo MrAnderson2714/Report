@@ -110,7 +110,7 @@ async function exportIframe(frame){
  for(const {el,r} of svgTasks){
   const vb=el.viewBox?.baseVal;
   const sx=vb?.width?r.w/vb.width:1,sy=vb?.height?r.h/vb.height:1;
-  ctx.save();ctx.translate(r.x,r.y);ctx.scale(sx,sy);
+  ctx.save();ctx.beginPath();ctx.rect(r.x,r.y,r.w,r.h);ctx.clip();ctx.translate(r.x,r.y);ctx.scale(sx,sy);
   if(vb?.width)ctx.translate(-vb.x,-vb.y);
   function svgPaint(node){
    const tag=node.tagName?.toLowerCase();if(!tag)return;
@@ -135,7 +135,12 @@ async function exportIframe(frame){
    }else if(tag==='text'||tag==='tspan'){
     const size=parseFloat(style.fontSize)||12;
     ctx.font=`${style.fontWeight} ${size}px Arial`;ctx.fillStyle=fill==='none'?style.color:fill;
-    ctx.textBaseline='alphabetic';ctx.fillText(node.textContent||'',num('x'),num('y'));
+    // SVG text-anchor must be honored; otherwise Pareto labels invade bars.
+    const anchor=node.getAttribute('text-anchor')||style.textAnchor||'start';
+    ctx.textAlign=anchor==='end'?'right':anchor==='middle'?'center':'left';
+    ctx.textBaseline='alphabetic';
+    const value=Array.from(node.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('')||(!node.querySelector('tspan')?node.textContent:'');
+    ctx.fillText(value,num('x'),num('y'));
     drawn=false;
    }else drawn=false;
    if(drawn){if(fill&&fill!=='none'){ctx.fillStyle=fill;ctx.fill()}if(stroke&&stroke!=='none'){ctx.strokeStyle=stroke;ctx.lineWidth=parseFloat(style.strokeWidth)||1;ctx.stroke()}}

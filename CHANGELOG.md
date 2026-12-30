@@ -1,3 +1,6 @@
+## v1.8.54 - 30/12/2026
+Exportacao Evolucao: SVG text-anchor respeitado, texto de tspan sem duplicacao e recorte por grafico. Corrige sobreposicao de rotulos no Pareto e localizacao. Sem alteracao de indicadores. Teste visual em GitHub Pages pendente.
+
 ## v1.8.53 - 30/12/2026
 Correção complementar: SVGs dos gráficos são desenhados diretamente com primitivas Canvas; removidos todos os drawImage da exportação dos iframes. Sem fontes externas e sem contaminação de Canvas por imagens SVG. Validação no navegador pendente.
 
